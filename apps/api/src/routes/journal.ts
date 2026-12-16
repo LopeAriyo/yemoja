@@ -7,12 +7,17 @@ import {
   JournalUpdate,
   Moment,
   MomentCard,
+  VoiceDraft,
+  VoiceInput,
+  VoiceScript,
 } from '@yemoja/contract';
 import { eq } from 'drizzle-orm';
 
 import { createRouter, done, Done, fail, route } from '../api';
 import { getTemplate, MOMENT_GROUPS, TEMPLATES, toPublicGroup } from '../content/options';
+import { SCRIPTS } from '../content/scripts';
 import * as table from '../db/schema';
+import { parseTranscript } from '../domain/voice';
 import { insertEntry, ownedBy } from '../store';
 
 export const journal = createRouter();
@@ -218,4 +223,20 @@ route(
     await db.delete(table.entries).where(ownedBy(table.entries, session, id));
     return done;
   },
+);
+
+route(
+  journal,
+  'get',
+  '/voice/scripts',
+  { tag, summary: 'The “Try saying” cards', result: z.array(VoiceScript) },
+  async () => SCRIPTS,
+);
+
+route(
+  journal,
+  'post',
+  '/voice/drafts',
+  { tag, summary: 'Turn a transcript into a draft. Saves nothing.', body: VoiceInput, result: VoiceDraft },
+  async ({ body }) => parseTranscript(body.transcript, body.journalId),
 );

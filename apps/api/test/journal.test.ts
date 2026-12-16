@@ -44,6 +44,22 @@ describe('journal', () => {
     ).toBe(422);
   });
 
+  it('JNL-3: a voice draft saves nothing', async () => {
+    const { call } = await createClient('amara');
+    const before = (await call<Entry[]>('GET', '/entries')).length;
+    await call('POST', '/voice/drafts', { transcript: 'Bad cramps', journalId: 'general' });
+    expect(await call<Entry[]>('GET', '/entries')).toHaveLength(before);
+  });
+
+  it('JNL-5: deleting a voice note keeps the entry', async () => {
+    const { call } = await createClient('amara');
+    const voice = { transcript: 'Bad cramps. My sister rang.', scriptId: null };
+    const { id } = await call<{ id: string }>('POST', '/entries', { ...entry, voice });
+    expect((await call<Entry>('GET', `/entries/${id}`)).voice).toEqual(voice);
+    await call('PUT', `/entries/${id}`, entry);
+    expect(await call<Entry>('GET', `/entries/${id}`)).toMatchObject({ voice: null, tags: ['Cramps, Mild'] });
+  });
+
   it('JNL-6: archiving a journal keeps its entries', async () => {
     const { call } = await createClient('amara');
     const before = (await call<Entry[]>('GET', '/entries')).filter(

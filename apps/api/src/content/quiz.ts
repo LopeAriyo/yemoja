@@ -73,5 +73,6 @@ export function createPersona(answers: QuizAnswers): PersonaConfig | null {
     ],
     markers: [],
     notes: [],
+    voiceNote: { daysAgo: 16, scriptId: 'general-2' },
   };
 }

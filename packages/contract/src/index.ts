@@ -282,6 +282,19 @@ export const CheckInInput = z.object({
 });
 export type CheckInInput = z.infer<typeof CheckInInput>;
 
+export const VoiceScript = z.object({ id: z.string(), journalId: z.string(), text: z.string() });
+export type VoiceScript = z.infer<typeof VoiceScript>;
+
+export const VoiceInput = z.object({ transcript: Note.min(1), journalId: z.string().max(40) });
+
+export const VoiceDraft = z.object({
+  selections: z.array(Selection),
+  measures: Measures,
+  /** Parts of the transcript no option matched, in the person's own words. */
+  unmatched: z.array(z.string()),
+});
+export type VoiceDraft = z.infer<typeof VoiceDraft>;
+
 export const MonthDay = z.object({
   date: IsoDate,
   cycleDay: z.number().nullable(),

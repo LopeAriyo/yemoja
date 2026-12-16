@@ -10,8 +10,10 @@ import type {
 
 import { isOneOf } from '../content/options';
 import type { PersonaConfig } from '../content/personas';
+import { SCRIPTS } from '../content/scripts';
 import { getPastCycles } from './cycle';
 import { addDays, weekday } from './dates';
+import { parseTranscript } from './voice';
 
 export interface SeedData {
   periods: PeriodInput[];
@@ -193,6 +195,12 @@ export function createSeed(persona: PersonaConfig, today: string): SeedData {
   for (const { daysAgo, text, journalId, selections } of persona.notes) {
     log(addDays(today, -daysAgo), journalId, selections).note = text;
   }
+  const script = SCRIPTS.find(({ id }) => id === persona.voiceNote.scriptId)!;
+  log(
+    addDays(today, -persona.voiceNote.daysAgo),
+    script.journalId,
+    parseTranscript(script.text, script.journalId).selections,
+  ).voice = { transcript: script.text, scriptId: script.id };
 
   return {
     periods,

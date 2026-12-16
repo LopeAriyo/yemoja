@@ -41,6 +41,7 @@ export interface PersonaConfig extends Persona {
     name: string;
   }[];
   notes: { daysAgo: number; text: string; journalId: string; selections: Selection[] }[];
+  voiceNote: { daysAgo: number; scriptId: string };
 }
 
 export const PERSONAS: PersonaConfig[] = [
@@ -102,6 +103,7 @@ export const PERSONAS: PersonaConfig[] = [
         selections: [{ option: 'acne', details: { severity: 'mild' } }],
       },
     ],
+    voiceNote: { daysAgo: 30, scriptId: 'pmos-1' },
   },
   {
     id: 'priya',
@@ -168,6 +170,7 @@ export const PERSONAS: PersonaConfig[] = [
         selections: [{ option: 'pelvic_pain', details: { location: 'left', severity: 'severe' } }],
       },
     ],
+    voiceNote: { daysAgo: 21, scriptId: 'endometriosis-1' },
   },
   {
     id: 'tolani',
@@ -230,6 +233,7 @@ export const PERSONAS: PersonaConfig[] = [
         selections: [{ option: 'mood_irritable', details: {} }],
       },
     ],
+    voiceNote: { daysAgo: 24, scriptId: 'endometriosis-1' },
   },
   {
     id: 'hannah',
@@ -274,6 +278,7 @@ export const PERSONAS: PersonaConfig[] = [
         selections: [{ option: 'mood_anxious', details: {} }],
       },
     ],
+    voiceNote: { daysAgo: 15, scriptId: 'general-2' },
   },
   {
     id: 'maya',
@@ -315,6 +320,7 @@ export const PERSONAS: PersonaConfig[] = [
         selections: [{ option: 'mood_okay', details: {} }],
       },
     ],
+    voiceNote: { daysAgo: 29, scriptId: 'trying_to_conceive-1' },
   },
   {
     id: 'chloe',
@@ -360,6 +366,7 @@ export const PERSONAS: PersonaConfig[] = [
         selections: [{ option: 'bleeding_doubled', details: {} }],
       },
     ],
+    voiceNote: { daysAgo: 19, scriptId: 'heavy_periods-1' },
   },
   {
     id: 'sade',
@@ -404,6 +411,7 @@ export const PERSONAS: PersonaConfig[] = [
         selections: [{ option: 'mood_good', details: {} }],
       },
     ],
+    voiceNote: { daysAgo: 26, scriptId: 'pmdd-1' },
   },
   {
     id: 'joanne',
@@ -448,6 +456,7 @@ export const PERSONAS: PersonaConfig[] = [
         selections: [{ option: 'mind_fog', details: {} }],
       },
     ],
+    voiceNote: { daysAgo: 28, scriptId: 'perimenopause-1' },
   },
   {
     id: 'imani',
@@ -491,6 +500,7 @@ export const PERSONAS: PersonaConfig[] = [
         selections: [{ option: 'skin_oily', details: {} }],
       },
     ],
+    voiceNote: { daysAgo: 27, scriptId: 'contraception_change-1' },
   },
 ];
 
