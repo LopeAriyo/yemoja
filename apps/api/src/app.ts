@@ -1,10 +1,17 @@
+import { z } from '@hono/zod-openapi';
+import { Persona, Session, SessionInput } from '@yemoja/contract';
+import { count, eq } from 'drizzle-orm';
 import { bodyLimit } from 'hono/body-limit';
 import { cors } from 'hono/cors';
 import { HTTPException } from 'hono/http-exception';
 
-import { createRouter, fail } from './api';
+import { createRouter, done, Done, fail, route } from './api';
+import { getPersona, PERSONAS, toPublicPersona } from './content/personas';
 import type { Database } from './db/client';
+import * as table from './db/schema';
+import { isTimezone, localNow } from './domain/dates';
 import { createLimiter } from './limits';
+import { createSession, findSession, type SessionRow } from './store';
 
 interface AppOptions {
   db: Database;
@@ -16,6 +23,15 @@ interface AppOptions {
   isLimited?: boolean;
 }
 
+const MAX_ROWS = 1000;
+
+const toPublicSession = (session: SessionRow, now: Date) => ({
+  id: session.id,
+  persona: toPublicPersona(session.persona),
+  today: localNow(now, session.timezone).date,
+  expiresAt: session.expiresAt.toISOString(),
+});
+
 export function createApp({
   db,
   now = () => new Date(),
@@ -24,6 +40,7 @@ export function createApp({
 }: AppOptions) {
   const app = createRouter();
   const isWithinLimit = createLimiter({ requests: 300, seconds: 60 });
+  const canStart = createLimiter({ requests: 30, seconds: 600 });
 
   app.onError((error, context) => {
     if (error instanceof HTTPException) return context.json({ error: error.message }, error.status);
@@ -44,5 +61,75 @@ export function createApp({
 
   app.doc('/openapi.json', { openapi: '3.1.0', info: { title: 'Yemoja API', version: '1.0.0' } });
 
+  route(
+    app,
+    'get',
+    '/personas',
+    { tag: 'Demo', summary: 'Who you can sign in as', result: z.array(Persona) },
+    async () => PERSONAS.map(toPublicPersona),
+  );
+
+  app.use('/sessions', async (context, next) => {
+    if (isLimited && context.req.method === 'POST' && !canStart(getAddress(context), now()))
+      fail(429, 'That’s a lot of new demos. Try again in a few minutes.');
+    await next();
+  });
+  app.post('/sessions', async (context) => {
+    const input = SessionInput.safeParse(await context.req.json().catch(() => null));
+    const timezone = context.req.header('X-Timezone') ?? 'Europe/London';
+    if (!input.success || !isTimezone(timezone))
+      fail(422, 'Something is missing. Check your answers and try again.');
+    const persona = getPersona(input.data.personaId);
+    if (!persona) fail(422, 'That was not one of the choices. Try again.');
+    const session = await createSession(db, persona, timezone, now());
+    return context.json(toPublicSession(session, now()));
+  });
+  app.openAPIRegistry.registerPath({
+    method: 'post',
+    path: '/sessions',
+    tags: ['Demo'],
+    summary: 'Sign in as someone on the list. Creates a sandbox that lasts a day.',
+    request: { body: { content: { 'application/json': { schema: SessionInput } } } },
+    responses: { 200: { description: 'OK', content: { 'application/json': { schema: Session } } } },
+  });
+
+  const sandbox = createRouter();
+  sandbox.use(async (context, next) => {
+    const id = context.req.header('Authorization')?.replace(/^Bearer /, '');
+    const session = id ? await findSession(db, id, now()) : null;
+    if (!session) fail(401, 'This demo has ended. Sign in to start again.');
+    if (context.req.method === 'POST') {
+      // Room for any real demo, and a ceiling for a script that keeps posting.
+      for (const source of [table.entries, table.tasks, table.periods, table.markers]) {
+        const [total] = await db
+          .select({ rows: count() })
+          .from(source)
+          .where(eq(source.sessionId, session.id));
+        if ((total?.rows ?? 0) >= MAX_ROWS) fail(422, 'This demo is full. Sign out and back in to carry on.');
+      }
+    }
+    context.set('session', session);
+    await next();
+  });
+
+  route(
+    sandbox,
+    'get',
+    '/session',
+    { tag: 'Demo', summary: 'The current sandbox', result: Session },
+    async ({ session, now: time }) => toPublicSession(session, time),
+  );
+  route(
+    sandbox,
+    'delete',
+    '/session',
+    { tag: 'Demo', summary: 'Leave and delete the sandbox', result: Done },
+    async ({ session }) => {
+      await db.delete(table.sessions).where(eq(table.sessions.id, session.id));
+      return done;
+    },
+  );
+
+  app.route('/', sandbox);
   return app;
 }

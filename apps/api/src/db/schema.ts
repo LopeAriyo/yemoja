@@ -1,12 +1,117 @@
-import { pgTable, text, timestamp } from 'drizzle-orm/pg-core';
+import type {
+  Collection,
+  Flow,
+  Helpful,
+  MarkerInput,
+  Measures,
+  Moment,
+  Recurrence,
+  Selection,
+  TaskStatus,
+  TaskType,
+} from '@yemoja/contract';
+import { boolean, date, index, jsonb, pgTable, primaryKey, text, timestamp } from 'drizzle-orm/pg-core';
+
+import type { PersonaConfig } from '../content/personas';
 
 const id = () =>
   text('id')
     .primaryKey()
     .$defaultFn(() => crypto.randomUUID());
 
+/** Everything a visitor touches hangs off their sandbox, and goes with it. */
+const sessionId = () =>
+  text('session_id')
+    .notNull()
+    .references(() => sessions.id, { onDelete: 'cascade' });
+
 export const sessions = pgTable('sessions', {
   id: id(),
+  persona: jsonb('persona').$type<PersonaConfig>().notNull(),
   timezone: text('timezone').notNull(),
   expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
 });
+
+export const periods = pgTable(
+  'periods',
+  { id: id(), sessionId: sessionId(), startDate: date('start_date').notNull(), endDate: date('end_date') },
+  (table) => [index().on(table.sessionId)],
+);
+
+export const periodDays = pgTable(
+  'period_days',
+  {
+    periodId: text('period_id')
+      .notNull()
+      .references(() => periods.id, { onDelete: 'cascade' }),
+    date: date('date').notNull(),
+    flow: text('flow').$type<Flow>().notNull(),
+    collections: jsonb('collections').$type<Collection[]>().notNull(),
+    clots: boolean('clots').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.periodId, table.date] })],
+);
+
+export const journals = pgTable(
+  'journals',
+  {
+    sessionId: sessionId(),
+    templateId: text('template_id').notNull(),
+    isActive: boolean('is_active').notNull(),
+    hiddenOptions: jsonb('hidden_options').$type<string[]>().notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.sessionId, table.templateId] })],
+);
+
+export const entries = pgTable(
+  'entries',
+  {
+    id: id(),
+    sessionId: sessionId(),
+    date: date('date').notNull(),
+    journalId: text('journal_id').notNull(),
+    selections: jsonb('selections').$type<Selection[]>().notNull(),
+    note: text('note').notNull(),
+    measures: jsonb('measures').$type<Measures>().notNull().default({}),
+    moment: text('moment').$type<Moment>(),
+    helpful: text('helpful').$type<Helpful>(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index().on(table.sessionId, table.date)],
+);
+
+export const voiceNotes = pgTable('voice_notes', {
+  entryId: text('entry_id')
+    .primaryKey()
+    .references(() => entries.id, { onDelete: 'cascade' }),
+  transcript: text('transcript').notNull(),
+  scriptId: text('script_id'),
+});
+
+export const tasks = pgTable(
+  'tasks',
+  {
+    id: id(),
+    sessionId: sessionId(),
+    type: text('type').$type<TaskType>().notNull(),
+    title: text('title').notNull(),
+    dueDate: date('due_date').notNull(),
+    recurrence: text('recurrence').$type<Recurrence>().notNull(),
+    status: text('status').$type<TaskStatus>().notNull(),
+    notes: text('notes').notNull(),
+  },
+  (table) => [index().on(table.sessionId)],
+);
+
+export const markers = pgTable(
+  'change_markers',
+  {
+    id: id(),
+    sessionId: sessionId(),
+    date: date('date').notNull(),
+    kind: text('kind').$type<MarkerInput['kind']>().notNull(),
+    action: text('action').$type<MarkerInput['action']>().notNull(),
+    name: text('name').notNull(),
+  },
+  (table) => [index().on(table.sessionId)],
+);

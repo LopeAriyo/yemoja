@@ -17,7 +17,7 @@ function stop(code = 0) {
 
 async function waitForApi() {
   for (let attempt = 0; attempt < 60; attempt++) {
-    const isUp = await fetch(`${API_URL}/openapi.json`).then(
+    const isUp = await fetch(`${API_URL}/personas`).then(
       (response) => response.ok,
       () => false,
     );

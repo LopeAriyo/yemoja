@@ -23,6 +23,17 @@ export const Persona = z.object({
 });
 export type Persona = z.infer<typeof Persona>;
 
+export const Session = z.object({
+  id: z.string(),
+  persona: Persona,
+  today: IsoDate,
+  expiresAt: z.string(),
+});
+export type Session = z.infer<typeof Session>;
+
+export const SessionInput = z.object({ personaId: z.string().max(40) });
+export type SessionInput = z.infer<typeof SessionInput>;
+
 // Cycle
 
 export const Prediction = z.object({
@@ -118,6 +129,9 @@ export const TaskInput = z.object({
 });
 export type TaskInput = z.infer<typeof TaskInput>;
 
+export const Task = TaskInput.extend({ id: z.string() });
+export type Task = z.infer<typeof Task>;
+
 export const MarkerInput = z.object({
   date: IsoDate,
   kind: z.enum(['medication', 'contraception']),
@@ -125,6 +139,9 @@ export const MarkerInput = z.object({
   name: Title,
 });
 export type MarkerInput = z.infer<typeof MarkerInput>;
+
+export const Marker = MarkerInput.extend({ id: z.string() });
+export type Marker = z.infer<typeof Marker>;
 
 // Journal
 
@@ -188,5 +205,21 @@ export const EntryInput = z.object({
   voice: z.object({ transcript: Note.min(1), scriptId: z.string().max(40).nullable() }).nullable(),
 });
 export type EntryInput = z.infer<typeof EntryInput>;
+
+/** How the person felt about writing an entry, asked once it is saved. */
+export const Helpful = z.enum(['no', 'a_little', 'yes']);
+export type Helpful = z.infer<typeof Helpful>;
+export const EntryFeedback = z.object({ helpful: Helpful });
+
+export const Entry = EntryInput.extend({
+  id: z.string(),
+  helpful: Helpful.nullable(),
+  journalName: z.string(),
+  cycleDay: z.number().nullable(),
+  /** The selections in words, ready to show. */
+  tags: z.array(z.string()),
+  mood: z.string().nullable(),
+});
+export type Entry = z.infer<typeof Entry>;
 
 export const ApiError = z.object({ error: z.string() });

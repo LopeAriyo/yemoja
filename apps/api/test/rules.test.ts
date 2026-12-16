@@ -5,7 +5,7 @@ import { PERSONAS } from '../src/content/personas';
 import { getCycle, getPrediction } from '../src/domain/cycle';
 import { addDays, localNow } from '../src/domain/dates';
 import { createSeed } from '../src/domain/seed';
-const TODAY = '2026-12-15';
+import { TODAY } from './client';
 
 /** Periods of 5 days, with these many days between their starts. */
 function periodsOf(lengths: number[], first = '2026-06-01'): Period[] {
