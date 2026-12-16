@@ -1,5 +1,15 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { DayLog, Entry, Journal, MomentCard, Month, Persona, Quiz, Task } from '@yemoja/contract';
+import type {
+  DayLog,
+  Entry,
+  Journal,
+  MomentCard,
+  Month,
+  Persona,
+  Quiz,
+  Task,
+  VoiceScript,
+} from '@yemoja/contract';
 
 import { request, type Method } from './api';
 import { loadOwnAccounts } from './accounts';
@@ -25,6 +35,7 @@ export const useJournals = () => useQuery(get<Journal[]>('/journals'));
 /** The morning and evening cards. */
 export const useMoments = () => useQuery(get<MomentCard[]>('/moments'));
 export const useEntry = (id?: string) => useQuery({ ...get<Entry>(`/entries/${id}`), enabled: !!id });
+export const useVoiceScripts = () => useQuery(get<VoiceScript[]>('/voice/scripts'));
 
 interface SendInput {
   method: Exclude<Method, 'GET'>;

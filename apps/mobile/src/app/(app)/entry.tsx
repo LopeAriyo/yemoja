@@ -15,6 +15,7 @@ import { TextField } from '@/components/ui/TextField';
 import { toIsoDate } from '@/lib/format';
 import { getFirstJournal, getMomentGroups, MOMENT_TITLES } from '@/lib/journals';
 import { useEntry, useJournals, useMoments, useSend } from '@/lib/queries';
+import { useReadAloud } from '@/lib/speech';
 
 interface EntryFormProps {
   entry?: Entry;
@@ -29,6 +30,7 @@ function EntryForm({ entry, journals, journalId: firstJournal, date, moment }: E
   const close = useClose();
   const router = useRouter();
   const send = useSend<{ id?: string }>();
+  const { playing, toggle } = useReadAloud();
   const [draft, setDraft] = useState<EntryInput>(() =>
     entry
       ? {
@@ -121,6 +123,11 @@ function EntryForm({ entry, journals, journalId: firstJournal, date, moment }: E
           <Text className="type-small-strong text-ink">Voice note</Text>
           <Text className="type-body italic text-ink">{draft.voice.transcript}</Text>
           <View className="flex-row gap-6">
+            <TextButton
+              label={playing === draft.voice.transcript ? 'Stop' : 'Listen'}
+              hint={playing === draft.voice.transcript ? 'Stop the voice note' : 'Listen to the voice note'}
+              onPress={() => void toggle(draft.voice!.transcript)}
+            />
             <TextButton label="Remove" hint="Remove the voice note" onPress={() => change({ voice: null })} />
           </View>
         </Panel>

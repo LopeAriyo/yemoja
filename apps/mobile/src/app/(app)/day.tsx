@@ -39,6 +39,12 @@ function Add({ date, isFuture }: { date: string; isFuture: boolean }) {
       open: () => router.push({ pathname: '/entry', params: { date } }),
     },
     {
+      label: 'Say an entry',
+      glyph: 'mic',
+      isPastOnly: true,
+      open: () => router.push({ pathname: '/voice', params: { date } }),
+    },
+    {
       label: 'Appointment',
       glyph: 'clinic',
       open: () => router.push({ pathname: '/task', params: { date, type: 'gp_visit' } }),

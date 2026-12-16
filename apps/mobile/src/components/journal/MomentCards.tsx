@@ -87,6 +87,11 @@ function MomentTile({ card }: { card: MomentCard }) {
             hint={`${question} Type it`}
             onPress={() => router.push({ pathname: '/entry', params })}
           />
+          <WayIn
+            glyph="mic"
+            hint={`${question} Say it`}
+            onPress={() => router.push({ pathname: '/voice', params })}
+          />
         </View>
       )}
     </View>
