@@ -5,6 +5,8 @@ import { useReducedMotion } from 'react-native-reanimated';
 import { CycleOverview } from '@/components/insights/CycleOverview';
 import { CycleStats } from '@/components/insights/CycleStats';
 import { FlowCard } from '@/components/insights/FlowCard';
+import { History } from '@/components/insights/History';
+import { PatternCard } from '@/components/insights/PatternCard';
 import { PhaseCard } from '@/components/insights/PhaseCard';
 import { PhaseGrid } from '@/components/insights/PhaseGrid';
 import { Panel, Section } from '@/components/ui/Panel';
@@ -22,7 +24,7 @@ export default function InsightsScreen() {
   return (
     <TabScreen title="Insights" scrollRef={scroll}>
       <Loaded query={insights}>
-        {({ stats, statCycles, cycles, connections, symptoms, symptomsFrom, phases }) => (
+        {({ stats, statCycles, cycles, connections, symptoms, symptomsFrom, phases, patterns }) => (
           <>
             <Section title="Your averages">
               <CycleStats stats={stats} statCycles={statCycles} />
@@ -60,6 +62,18 @@ export default function InsightsScreen() {
                 </Panel>
               </Section>
             )}
+            <Section title="Patterns">
+              {patterns.length > 0 ? (
+                patterns.map((pattern) => <PatternCard key={pattern.key} pattern={pattern} />)
+              ) : (
+                <Text className="type-body text-ink">
+                  I need at least 3 logged cycles before I can spot a pattern.
+                </Text>
+              )}
+            </Section>
+            <Section title="History">
+              <History cycles={cycles} />
+            </Section>
             {cycles.length > 0 && (
               <Section title="At a glance">
                 <CycleOverview />
