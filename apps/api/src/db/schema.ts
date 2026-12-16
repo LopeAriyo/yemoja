@@ -27,6 +27,7 @@ const sessionId = () =>
 
 export const sessions = pgTable('sessions', {
   id: id(),
+  /** Kept whole, because someone made in the quiz exists nowhere else. */
   persona: jsonb('persona').$type<PersonaConfig>().notNull(),
   timezone: text('timezone').notNull(),
   expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),

@@ -31,7 +31,31 @@ export const Session = z.object({
 });
 export type Session = z.infer<typeof Session>;
 
-export const SessionInput = z.object({ personaId: z.string().max(40) });
+export const RHYTHMS = ['regular', 'shifting'] as const;
+export const MAX_SIGNS = 3;
+export const AGES = { min: 18, max: 55 } as const;
+
+/** The short quiz on sign up. Its answers shape the example data an account starts with. */
+export const QuizAnswers = z.object({
+  name: z.string().trim().min(1).max(30),
+  age: z.number().int().min(AGES.min).max(AGES.max),
+  rhythm: z.enum(RHYTHMS),
+  flow: z.enum(['medium', 'heavy']),
+  /** Option ids, for how someone feels before a period. */
+  signs: z.array(z.string().max(40)).min(1).max(MAX_SIGNS),
+});
+export type QuizAnswers = z.infer<typeof QuizAnswers>;
+
+/** What the quiz offers. */
+export const Quiz = z.object({
+  signs: z.array(z.object({ id: z.string(), label: z.string() })),
+});
+export type Quiz = z.infer<typeof Quiz>;
+
+export const SessionInput = z.union([
+  z.object({ personaId: z.string().max(40) }),
+  z.object({ quiz: QuizAnswers }),
+]);
 export type SessionInput = z.infer<typeof SessionInput>;
 
 // Cycle

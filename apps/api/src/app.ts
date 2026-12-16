@@ -1,5 +1,5 @@
 import { z } from '@hono/zod-openapi';
-import { Persona, Session, SessionInput } from '@yemoja/contract';
+import { Persona, Quiz, Session, SessionInput } from '@yemoja/contract';
 import { count, eq } from 'drizzle-orm';
 import { bodyLimit } from 'hono/body-limit';
 import { cors } from 'hono/cors';
@@ -7,6 +7,7 @@ import { HTTPException } from 'hono/http-exception';
 
 import { createRouter, done, Done, fail, route } from './api';
 import { getPersona, PERSONAS, toPublicPersona } from './content/personas';
+import { createPersona, getQuiz } from './content/quiz';
 import type { Database } from './db/client';
 import * as table from './db/schema';
 import { isTimezone, localNow } from './domain/dates';
@@ -69,6 +70,14 @@ export function createApp({
     async () => PERSONAS.map(toPublicPersona),
   );
 
+  route(
+    app,
+    'get',
+    '/quiz',
+    { tag: 'Demo', summary: 'What the sign up quiz offers', result: Quiz },
+    async () => getQuiz(),
+  );
+
   app.use('/sessions', async (context, next) => {
     if (isLimited && context.req.method === 'POST' && !canStart(getAddress(context), now()))
       fail(429, 'That’s a lot of new demos. Try again in a few minutes.');
@@ -79,7 +88,7 @@ export function createApp({
     const timezone = context.req.header('X-Timezone') ?? 'Europe/London';
     if (!input.success || !isTimezone(timezone))
       fail(422, 'Something is missing. Check your answers and try again.');
-    const persona = getPersona(input.data.personaId);
+    const persona = 'quiz' in input.data ? createPersona(input.data.quiz) : getPersona(input.data.personaId);
     if (!persona) fail(422, 'That was not one of the choices. Try again.');
     const session = await createSession(db, persona, timezone, now());
     return context.json(toPublicSession(session, now()));
@@ -88,7 +97,7 @@ export function createApp({
     method: 'post',
     path: '/sessions',
     tags: ['Demo'],
-    summary: 'Sign in as someone on the list. Creates a sandbox that lasts a day.',
+    summary: 'Sign in as someone on the list, or sign up as someone new. Creates a sandbox that lasts a day.',
     request: { body: { content: { 'application/json': { schema: SessionInput } } } },
     responses: { 200: { description: 'OK', content: { 'application/json': { schema: Session } } } },
   });
