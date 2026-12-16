@@ -8,9 +8,21 @@
   },
   "scripts": {
     "check-types": "turbo check-types",
-    "test": "turbo test"
+    "lint": "turbo lint",
+    "test": "turbo test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "devDependencies": {
-    "turbo": "^2.11.14"
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.14",
+    "typescript-eslint": "^8.76.0"
   }
 }
