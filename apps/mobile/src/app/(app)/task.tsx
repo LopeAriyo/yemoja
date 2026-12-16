@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import type { Task, TaskInput, TaskType } from '@yemoja/contract';
-import { useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
@@ -15,23 +15,47 @@ import { TextField } from '@/components/ui/TextField';
 import { addToPhoneCalendar, HAS_DEVICE_FEATURES, remindMe } from '@/lib/device';
 import { toIsoDate } from '@/lib/format';
 import { RECURRENCE_LABELS, STATUS_LABELS, TASK_LABELS, toOptions } from '@/lib/labels';
-import { useSend, useTask } from '@/lib/queries';
+import { useSend, useSendToChat, useTask } from '@/lib/queries';
 
 function TaskActions({ task }: { task: Task }) {
+  const router = useRouter();
+  const chat = useSendToChat();
   const remind = useMutation({ mutationFn: remindMe });
   const addToCalendar = useMutation({ mutationFn: addToPhoneCalendar });
+  const openChat = (id: string) => router.push({ pathname: '/conversation/[id]', params: { id } });
+  const isVisit = task.type.endsWith('_visit');
+  const canHelp =
+    (isVisit && task.status !== 'done') || (task.type === 'cervical_screening' && task.status === 'to_do');
 
-  if (!HAS_DEVICE_FEATURES) return null;
+  if (!HAS_DEVICE_FEATURES && !canHelp && !task.conversationId) return null;
   return (
     <Panel>
-      <TextButton label="Remind me on the day" onPress={() => remind.mutate(task)} />
-      <TextButton label="Add to my phone’s calendar" onPress={() => addToCalendar.mutate(task)} />
+      {task.conversationId && (
+        <TextButton label="Open the chat this came from" onPress={() => openChat(task.conversationId!)} />
+      )}
+      {canHelp && (
+        <TextButton
+          label={isVisit ? 'Help me prepare' : 'Help me book it'}
+          onPress={() =>
+            chat.mutate(
+              { path: '/conversations', body: { taskId: task.id } },
+              { onSuccess: ({ id }) => openChat(id) },
+            )
+          }
+        />
+      )}
+      {HAS_DEVICE_FEATURES && (
+        <>
+          <TextButton label="Remind me on the day" onPress={() => remind.mutate(task)} />
+          <TextButton label="Add to my phone’s calendar" onPress={() => addToCalendar.mutate(task)} />
+        </>
+      )}
       {remind.data && (
         <Text role="status" className="type-small text-ink">
           {remind.data}
         </Text>
       )}
-      <ErrorText error={remind.error ?? addToCalendar.error} />
+      <ErrorText error={chat.error ?? remind.error ?? addToCalendar.error} />
     </Panel>
   );
 }
@@ -55,7 +79,7 @@ function TaskForm({ task, type = 'gp_visit', date }: TaskFormProps) {
         status: 'to_do',
         notes: '',
       };
-    const { id: _id, ...input } = task;
+    const { id: _id, conversationId: _conversationId, ...input } = task;
     return input;
   });
   const change = (update: Partial<TaskInput>) => setDraft((current) => ({ ...current, ...update }));

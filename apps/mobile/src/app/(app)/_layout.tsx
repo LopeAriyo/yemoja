@@ -24,6 +24,7 @@ export default function AppLayout() {
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colours.page } }}>
       <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="conversation/[id]" options={{ title: 'Chat' }} />
       {/* Draws its own slide and backdrop, so what is behind stays in view. */}
       <Stack.Screen
         name="day"

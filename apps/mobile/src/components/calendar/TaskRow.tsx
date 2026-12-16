@@ -13,7 +13,7 @@ export function TaskRow({ task }: { task: Task }) {
   const colours = useColours();
   const router = useRouter();
   const send = useSend();
-  const { id, ...input } = task;
+  const { id, conversationId: _conversationId, ...input } = task;
   const isDone = task.status === 'done';
 
   return (
@@ -46,6 +46,7 @@ export function TaskRow({ task }: { task: Task }) {
               formatShort(task.dueDate),
               task.title !== TASK_LABELS[task.type] && TASK_LABELS[task.type],
               STATUS_LABELS[task.status],
+              task.conversationId && 'From Chat',
             ]
               .filter(Boolean)
               .join('  ·  ')}

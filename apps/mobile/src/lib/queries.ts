@@ -1,5 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
+  Conversation,
+  ConversationSummary,
   CycleView,
   DayLog,
   Entry,
@@ -50,6 +52,8 @@ export const useCycleView = (back: number) =>
   });
 export const useReports = () => useQuery(get<Pick<Report, 'id' | 'from' | 'to' | 'title'>[]>('/reports'));
 export const useReport = (id?: string) => useQuery({ ...get<Report>(`/reports/${id}`), enabled: !!id });
+export const useConversations = () => useQuery(get<ConversationSummary[]>('/conversations'));
+export const useConversation = (id: string) => useQuery(get<Conversation>(`/conversations/${id}`));
 
 interface SendInput {
   method: Exclude<Method, 'GET'>;
@@ -66,5 +70,21 @@ export function useSend<Result = { ok: true }>() {
   return useMutation({
     mutationFn: ({ method, path, body }: SendInput) => request<Result>(method, path, body),
     onSuccess: () => client.invalidateQueries(),
+  });
+}
+
+/** Puts each reply on screen straight away, without fetching it again. */
+export function useSendToChat() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ path, body }: Pick<SendInput, 'path' | 'body'>) =>
+      request<Conversation>('POST', path, body),
+    onSuccess: (conversation) => {
+      client.setQueryData([`/conversations/${conversation.id}`], conversation);
+      // Not waited for, so the reply never sits behind a refresh of the tabs.
+      void client.invalidateQueries({
+        predicate: ({ queryKey }) => queryKey[0] !== `/conversations/${conversation.id}`,
+      });
+    },
   });
 }
