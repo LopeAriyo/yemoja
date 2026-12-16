@@ -11,6 +11,7 @@
     "check-types": "turbo check-types",
     "lint": "turbo lint",
     "test": "turbo test",
+    "storybook": "pnpm --filter @yemoja/mobile storybook",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky"
