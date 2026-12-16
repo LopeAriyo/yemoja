@@ -9,6 +9,7 @@ import { History } from '@/components/insights/History';
 import { PatternCard } from '@/components/insights/PatternCard';
 import { PhaseCard } from '@/components/insights/PhaseCard';
 import { PhaseGrid } from '@/components/insights/PhaseGrid';
+import { Reports } from '@/components/insights/Reports';
 import { Panel, Section } from '@/components/ui/Panel';
 import { TabScreen } from '@/components/ui/Screen';
 import { Loaded } from '@/components/ui/Status';
@@ -82,6 +83,7 @@ export default function InsightsScreen() {
           </>
         )}
       </Loaded>
+      <Reports />
     </TabScreen>
   );
 }

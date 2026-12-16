@@ -4,7 +4,7 @@ import { useColours } from '@/theme/ThemeProvider';
 
 export const unstable_settings = { anchor: '(tabs)' };
 
-const MODALS = ['account', 'entry', 'finish', 'journals', 'marker', 'period', 'task', 'voice'];
+const MODALS = ['account', 'entry', 'finish', 'journals', 'marker', 'period', 'report', 'task', 'voice'];
 
 export default function AppLayout() {
   const colours = useColours();

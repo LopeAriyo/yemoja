@@ -9,6 +9,7 @@ import type {
   Month,
   Persona,
   Quiz,
+  Report,
   Task,
   VoiceScript,
 } from '@yemoja/contract';
@@ -45,6 +46,8 @@ export const useCycleView = (back: number) =>
     ...get<CycleView | null>(`/insights/cycle?back=${back}`),
     placeholderData: keepPreviousData,
   });
+export const useReports = () => useQuery(get<Pick<Report, 'id' | 'from' | 'to' | 'title'>[]>('/reports'));
+export const useReport = (id?: string) => useQuery({ ...get<Report>(`/reports/${id}`), enabled: !!id });
 
 interface SendInput {
   method: Exclude<Method, 'GET'>;

@@ -1,4 +1,12 @@
-import type { Collection, Flow, MarkerInput, Recurrence, TaskStatus, TaskType } from '@yemoja/contract';
+import type {
+  Collection,
+  Flow,
+  MarkerInput,
+  Recurrence,
+  ReportSection,
+  TaskStatus,
+  TaskType,
+} from '@yemoja/contract';
 
 export const FLOW_LABELS: Record<Flow, string> = {
   light: 'Light',
@@ -46,6 +54,15 @@ export const RECURRENCE_LABELS: Record<Recurrence, string> = {
   weekly: 'Every week',
   monthly: 'Every month',
   yearly: 'Every year',
+};
+
+export const SECTION_LABELS: Record<ReportSection, string> = {
+  periods: 'Periods',
+  symptoms: 'Symptoms',
+  patterns: 'Patterns',
+  changes: 'Medication changes',
+  notes: 'Notes',
+  transcripts: 'Voice transcripts',
 };
 
 export const describeMarker = ({ action, name }: Pick<MarkerInput, 'action' | 'name'>) =>

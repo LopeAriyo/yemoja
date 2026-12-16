@@ -1,7 +1,11 @@
-import type { Task } from '@yemoja/contract';
+import type { ReportMonths, Task } from '@yemoja/contract';
 import { addDays, isFuture, parseISO, setHours } from 'date-fns';
 import { createEventInCalendarAsync } from 'expo-calendar/legacy';
+import { File, Paths } from 'expo-file-system';
+import * as Sharing from 'expo-sharing';
 import { Platform } from 'react-native';
+
+import { API_URL, getAuthHeaders } from './api';
 
 /** Reminders and calendar events belong to the phone, so the web goes without. */
 export const HAS_DEVICE_FEATURES = Platform.OS !== 'web';
@@ -33,3 +37,27 @@ export async function addToPhoneCalendar({ title, notes, dueDate }: Task) {
   const endDate = Platform.OS === 'android' ? addDays(startDate, 1) : startDate;
   await createEventInCalendarAsync({ title, notes, startDate, endDate, allDay: true });
 }
+
+async function sharePdf(path: string) {
+  const url = `${API_URL}${path}`;
+
+  if (Platform.OS === 'web') {
+    const response = await fetch(url, { headers: getAuthHeaders() });
+    if (!response.ok) throw new Error('The report could not be exported. Try again in a moment.');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(await response.blob());
+    link.download = 'yemoja-doctor-report.pdf';
+    link.click();
+    URL.revokeObjectURL(link.href);
+    return;
+  }
+
+  const file = await File.downloadFileAsync(url, new File(Paths.cache, 'yemoja-doctor-report.pdf'), {
+    headers: getAuthHeaders(),
+    idempotent: true,
+  });
+  await Sharing.shareAsync(file.uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf' });
+}
+
+export const shareReport = (reportId: string) => sharePdf(`/reports/${reportId}/pdf`);
+export const shareRecentReport = (months: ReportMonths) => sharePdf(`/reports/last/${months}/pdf`);
