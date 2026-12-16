@@ -53,7 +53,7 @@
     "build:web": "expo export --platform web",
     "check-types": "tsc --noEmit",
     "lint": "expo lint",
-    "test": "jest --passWithNoTests",
+    "test": "jest",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
