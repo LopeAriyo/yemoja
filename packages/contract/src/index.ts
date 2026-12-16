@@ -493,4 +493,29 @@ export const Report = ReportInput.extend({
 });
 export type Report = z.infer<typeof Report>;
 
+// Home
+
+export const Suggestion = z.object({
+  key: z.string(),
+  title: z.string(),
+  body: z.string(),
+  action: z.string(),
+});
+export type Suggestion = z.infer<typeof Suggestion>;
+
+export const SuggestionUpdate = z.object({ state: z.enum(['snoozed', 'muted', 'dismissed']) });
+export type SuggestionState = z.infer<typeof SuggestionUpdate>['state'];
+
+export const Home = z.object({
+  greeting: z.string(),
+  name: z.string(),
+  date: IsoDate,
+  cycle: Cycle.nullable(),
+  /** What has been tracked for today, if anything. */
+  periodDay: PeriodDay.nullable(),
+  suggestions: z.array(Suggestion),
+  checkIn: z.object({ isDone: z.boolean(), groups: z.array(OptionGroup) }),
+});
+export type Home = z.infer<typeof Home>;
+
 export const ApiError = z.object({ error: z.string() });

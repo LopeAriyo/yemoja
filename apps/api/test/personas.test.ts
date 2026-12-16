@@ -1,7 +1,22 @@
-import type { Insights, Journal, Marker } from '@yemoja/contract';
-import { expect, it } from 'vitest';
+import type { Home, Insights, Journal, Marker } from '@yemoja/contract';
+import { describe, expect, it } from 'vitest';
 
+import { PERSONAS } from '../src/content/personas';
 import { createClient } from './client';
+
+type Client = Awaited<ReturnType<typeof createClient>>;
+const home = ({ call }: Client) => call<Home>('GET', '/home');
+const HERO_CARDS: Record<string, string[]> = {
+  amara: ['Let’s get you ready', 'Plan for your next period', 'Is it time for waxing?'],
+  priya: ['Let’s get you ready', 'Plan for your next period'],
+  tolani: ['Let’s get you ready', 'Plan for your next period'],
+  hannah: ['Your smear test is due'],
+  maya: ['Let’s get you ready', 'Clear, stretchy discharge in the middle of your cycle'],
+  chloe: ['Let’s get you ready', 'Plan for your next period', 'Exhaustion before your period'],
+  sade: ['Let’s get you ready', 'Plan for your next period', 'Feeling sad before your period'],
+  joanne: ['Let’s get you ready', 'Plan for your next period', 'Brain fog before your period'],
+  imani: ['Let’s get you ready', 'Plan for your next period', 'Feeling sad before your period'],
+};
 
 it('has nine people to choose from', async () => {
   const { call } = await createClient('amara');
@@ -31,6 +46,21 @@ it('Chloe logs how heavy bleeding gets in the way, and sees it as a pattern', as
   expect(stats.find(({ id }) => id === 'period')!.days).toBeGreaterThan(7);
 });
 
+describe('every persona', () => {
+  // Several months, because the month decides the data and the cards must hold.
+  it.each(
+    PERSONAS.flatMap(({ id }) =>
+      ['2026-12-15', '2027-01-01', '2027-02-28', '2027-06-30'].map((date) => [id, date] as const),
+    ),
+  )('ALL-3: %s opens with her main cards on %s', async (id, date) => {
+    const client = await createClient(id, `${date}T10:00:00Z`);
+    const { suggestions, cycle } = await home(client);
+    expect(suggestions.map(({ title }) => title)).toEqual(expect.arrayContaining(HERO_CARDS[id]!));
+    expect(cycle!.today).toBe(PERSONAS.find((persona) => persona.id === id)!.anchorDay);
+    expect((await client.call<Insights>('GET', '/insights')).patterns.length).toBeGreaterThan(1);
+  });
+});
+
 it('Sade sees that her hardest days come before her period, and not after', async () => {
   const { call } = await createClient('sade');
   const journal = (await call<Journal[]>('GET', '/journals')).find(({ id }) => id === 'pmdd')!;
@@ -49,6 +79,7 @@ it('Joanne sees that her cycles vary more than is usual, and gets a range for th
   expect(patterns.map(({ title }) => title)).toEqual(
     expect.arrayContaining(['Brain fog before your period', 'Night sweats before your period']),
   );
+  expect((await home(client)).cycle!.prediction.label).toMatch(/^between/);
 });
 
 it('Imani’s cycles and skin only change after she stops the pill', async () => {

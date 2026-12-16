@@ -1,4 +1,4 @@
-import type { Insights, Journal, Quiz, QuizAnswers, Session } from '@yemoja/contract';
+import type { Home, Insights, Journal, Quiz, QuizAnswers, Session } from '@yemoja/contract';
 import { describe, expect, it } from 'vitest';
 
 import { createClient } from './client';
@@ -27,6 +27,21 @@ describe('the sign up quiz', () => {
     const { call } = await signUp();
     const journals = await call<Journal[]>('GET', '/journals');
     expect(journals.filter(({ isActive }) => isActive)).toEqual([]);
+  });
+
+  it('opens with something to do', async () => {
+    const { call } = await signUp();
+    const { suggestions } = await call<Home>('GET', '/home');
+    expect(suggestions.map(({ title }) => title)).toEqual(
+      expect.arrayContaining(['Let’s get you ready', 'Plan for your next period', 'Acne before your period']),
+    );
+  });
+
+  it('gives a range when periods move around, and one date when they do not', async () => {
+    const label = async (rhythm: QuizAnswers['rhythm']) =>
+      (await (await signUp({ rhythm })).call<Home>('GET', '/home')).cycle!.prediction.label;
+    expect(await label('shifting')).toMatch(/^between/);
+    expect(await label('regular')).not.toMatch(/^between/);
   });
 
   it('gives the same account the same data every time they sign in', async () => {

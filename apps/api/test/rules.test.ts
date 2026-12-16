@@ -7,6 +7,7 @@ import { getCycle, getPrediction } from '../src/domain/cycle';
 import { addDays, localNow } from '../src/domain/dates';
 import { detectPatterns } from '../src/domain/patterns';
 import { createSeed } from '../src/domain/seed';
+import { getVisibleSuggestions } from '../src/domain/suggestions';
 import { parseTranscript } from '../src/domain/voice';
 import { TODAY } from './client';
 
@@ -165,6 +166,36 @@ describe('demo data', () => {
       expect(entries.every(({ date }) => date < TODAY)).toBe(true);
     },
   );
+});
+
+it('HOM-4: brings a snoozed card back on its day', () => {
+  const smear = {
+    id: 's',
+    type: 'cervical_screening',
+    title: 'Smear',
+    dueDate: '2026-12-29',
+    recurrence: 'none',
+    status: 'to_do',
+    notes: '',
+  } as const;
+  const cardsOn = (today: string) =>
+    getVisibleSuggestions(
+      {
+        persona: PERSONAS[3]!,
+        today,
+        hour: 9,
+        periods: [],
+        entries: [],
+        tasks: [smear],
+        markers: [],
+        cycle: null,
+        patterns: [],
+        mutedPatterns: new Set(),
+      },
+      [{ key: 'smear|s', state: 'snoozed', until: '2026-12-18' }],
+    );
+  expect(cardsOn('2026-12-17')).toHaveLength(0);
+  expect(cardsOn('2026-12-18')).toHaveLength(1);
 });
 
 it('reads the day from the person’s own timezone', () => {

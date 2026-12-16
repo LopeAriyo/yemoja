@@ -8,6 +8,7 @@ import type {
   Recurrence,
   ReportSection,
   Selection,
+  SuggestionState,
   TaskStatus,
   TaskType,
 } from '@yemoja/contract';
@@ -123,6 +124,18 @@ export const patternMutes = pgTable(
   'pattern_mutes',
   { sessionId: sessionId(), patternKey: text('pattern_key').notNull() },
   (table) => [primaryKey({ columns: [table.sessionId, table.patternKey] })],
+);
+
+export const suggestionStates = pgTable(
+  'suggestion_states',
+  {
+    sessionId: sessionId(),
+    key: text('key').notNull(),
+    state: text('state').$type<SuggestionState>().notNull(),
+    /** The day a snoozed card comes back. */
+    until: date('until'),
+  },
+  (table) => [primaryKey({ columns: [table.sessionId, table.key] })],
 );
 
 export const reports = pgTable(
