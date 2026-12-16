@@ -3,6 +3,7 @@ import type {
   CycleView,
   DayLog,
   Entry,
+  Home,
   Insights,
   Journal,
   MomentCard,
@@ -26,6 +27,7 @@ export const usePersonas = () => useQuery(get<Persona[]>('/personas'));
 export const useQuiz = () => useQuery(get<Quiz>('/quiz'));
 /** The accounts signed up for on this device, newest first. */
 export const useOwnAccounts = () => useQuery({ queryKey: ['own-accounts'], queryFn: loadOwnAccounts });
+export const useHome = () => useQuery(get<Home>('/home'));
 /** Every month at once, so the calendar can scroll without waiting. */
 export const useCalendar = () => useQuery(get<Month>('/calendar'));
 const search = (text: string) => (text.trim() ? `?search=${encodeURIComponent(text.trim())}` : '');
