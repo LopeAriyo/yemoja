@@ -11,6 +11,7 @@ export interface Tab {
 /** In the order they sit. Home is in the middle, and is still where the app opens. */
 export const TABS: Tab[] = [
   { name: 'calendar', title: 'Calendar', icon: 'calendar' },
+  { name: 'journal', title: 'Journal', icon: 'book' },
   { name: 'home', title: 'Home', icon: 'home' },
 ];
 

@@ -5,6 +5,7 @@ import { Text, View } from 'react-native';
 
 import { FlowTracker } from '@/components/calendar/FlowTracker';
 import { TaskRow } from '@/components/calendar/TaskRow';
+import { EntryCard } from '@/components/journal/EntryCard';
 import { Card } from '@/components/ui/Card';
 import { Drawer } from '@/components/ui/Drawer';
 import { Glyph } from '@/components/ui/Glyph';
@@ -31,6 +32,12 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 function Add({ date, isFuture }: { date: string; isFuture: boolean }) {
   const router = useRouter();
   const choices: { label: string; glyph: GlyphName; isPastOnly?: boolean; open: () => void }[] = [
+    {
+      label: 'Write an entry',
+      glyph: 'keyboard',
+      isPastOnly: true,
+      open: () => router.push({ pathname: '/entry', params: { date } }),
+    },
     {
       label: 'Appointment',
       glyph: 'clinic',
@@ -68,6 +75,7 @@ function DayContent({ date, data }: { date: string; data: Month }) {
   const isFuture = date > toIsoDate(new Date());
   const day = data.days.find((item) => item.date === date);
   const period = data.periods.find(({ days }) => days.some((item) => item.date === date));
+  const entries = data.entries.filter((entry) => entry.date === date);
   const tasks = data.tasks.filter(({ dueDate }) => dueDate === date);
   const markers = data.markers.filter((marker) => marker.date === date);
 
@@ -88,6 +96,13 @@ function DayContent({ date, data }: { date: string; data: Month }) {
             />
           )}
         </View>
+      )}
+      {entries.length > 0 && (
+        <Group title="Journal">
+          {entries.map((entry) => (
+            <EntryCard key={entry.id} entry={entry} />
+          ))}
+        </Group>
       )}
       {markers.length > 0 && (
         <Group title="Medication changes">
