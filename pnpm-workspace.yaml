@@ -1,0 +1,5 @@
+packages:
+  - apps/*
+  - packages/*
+# Expo and NativeWind look packages up by path, which needs a flat node_modules.
+nodeLinker: hoisted

@@ -1,0 +1,16 @@
+{
+  "name": "yemoja",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check-types": "turbo check-types",
+    "test": "turbo test"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.14"
+  }
+}
