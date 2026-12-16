@@ -5,6 +5,7 @@ import { PERSONAS } from '../src/content/personas';
 import { SCRIPTS } from '../src/content/scripts';
 import { getCycle, getPrediction } from '../src/domain/cycle';
 import { addDays, localNow } from '../src/domain/dates';
+import { detectPatterns } from '../src/domain/patterns';
 import { createSeed } from '../src/domain/seed';
 import { parseTranscript } from '../src/domain/voice';
 import { TODAY } from './client';
@@ -15,6 +16,7 @@ function periodsOf(lengths: number[], first = '2026-06-01'): Period[] {
   for (const length of lengths) starts.push(addDays(starts.at(-1)!, length));
   return starts.map((startDate) => ({ id: startDate, startDate, endDate: addDays(startDate, 4), days: [] }));
 }
+const logged = (date: string, option = 'acne') => ({ date, selections: [{ option, details: {} }] });
 
 describe('predictions', () => {
   it('gives one date for regular cycles', () => {
@@ -44,6 +46,54 @@ describe('predictions', () => {
   });
 
   it('has nothing to say before a first period', () => expect(getCycle([], TODAY)).toBeNull());
+});
+
+describe('patterns', () => {
+  const periods = periodsOf([28, 30, 28, 29, 28]);
+  const before = (index: number) => logged(addDays(periods[index]!.startDate, -2));
+
+  it('INS-1: needs the symptom in the same window of 3 of the last 5 cycles', () => {
+    expect(
+      detectPatterns(periods, [before(1), before(3), logged(addDays(periods[2]!.startDate, 9))]),
+    ).toEqual([]);
+    expect(detectPatterns(periods, [before(1), before(3), before(5)])).toHaveLength(1);
+  });
+
+  it('INS-1: needs 3 logged cycles', () => {
+    const short = periodsOf([28, 28]);
+    expect(
+      detectPatterns(
+        short,
+        [1, 2].map((index) => logged(addDays(short[index]!.startDate, -1))),
+      ),
+    ).toEqual([]);
+  });
+
+  it('INS-1: ignores anything older than the last 5 cycles', () => {
+    const long = periodsOf([28, 28, 28, 28, 28, 28, 28]);
+    const entries = [1, 2, 3].map((index) => logged(addDays(long[index]!.startDate, -2)));
+    const everyCycle = long.slice(0, -1).map(({ startDate }) => logged(addDays(startDate, 9), 'mood_good'));
+    expect(detectPatterns(long, [...entries, ...everyCycle])).toEqual([]);
+  });
+
+  it('INS-2 and INS-3: shows its dates, anchored to periods that really started', () => {
+    const [pattern] = detectPatterns(periods, [before(1), before(2), before(3), before(4)]);
+    expect(pattern).toMatchObject({
+      key: 'acne:before',
+      title: 'Acne before your period',
+      evidence: 'Logged in 4 of your last 4 cycles, in the 5 days before your period',
+    });
+    expect(pattern!.cycles[0]).toEqual({ startDate: '2026-06-01', dates: ['2026-06-27'] });
+  });
+
+  it('does not call a good mood a pattern', () => {
+    expect(
+      detectPatterns(
+        periods,
+        [1, 2, 3, 4].map((index) => logged(addDays(periods[index]!.startDate, -2), 'mood_good')),
+      ),
+    ).toEqual([]);
+  });
 });
 
 describe('voice matching', () => {

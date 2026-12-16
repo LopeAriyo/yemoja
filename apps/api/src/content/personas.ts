@@ -1,6 +1,6 @@
 import type { Persona, Selection, TaskInput } from '@yemoja/contract';
 
-type WindowId = 'before' | 'during' | 'middle';
+import type { WindowId } from '../domain/patterns';
 
 /** Something this persona logs in the same part of most cycles. */
 export interface Signature {

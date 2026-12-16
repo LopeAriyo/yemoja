@@ -9,6 +9,7 @@ import * as table from './db/schema';
 import { getCycle, getCycleDay } from './domain/cycle';
 import { localNow } from './domain/dates';
 import type { Dossier } from './domain/dossier';
+import { detectPatterns } from './domain/patterns';
 import { createSeed } from './domain/seed';
 
 const SESSION_HOURS = 24;
@@ -129,6 +130,7 @@ export async function loadDossier(db: Database, session: SessionRow, now: Date):
     .from(table.markers)
     .where(mine(table.markers))
     .orderBy(table.markers.date);
+  const mutes = await db.select().from(table.patternMutes).where(mine(table.patternMutes));
 
   const periods = periodRows.map(({ sessionId: _, ...period }) => ({
     ...period,
@@ -153,6 +155,8 @@ export async function loadDossier(db: Database, session: SessionRow, now: Date):
     tasks: tasks.map(({ sessionId: _, ...task }) => task),
     markers: markers.map(({ sessionId: _, ...marker }) => marker),
     cycle: getCycle(periods, today),
+    patterns: detectPatterns(periods, entries),
+    mutedPatterns: new Set(mutes.map(({ patternKey }) => patternKey)),
   };
 }
 

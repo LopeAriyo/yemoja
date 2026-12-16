@@ -332,4 +332,15 @@ export const DayLog = z.object({
 });
 export type DayLog = z.infer<typeof DayLog>;
 
+// Insights
+
+export const Pattern = z.object({
+  key: z.string(),
+  title: z.string(),
+  evidence: z.string(),
+  cycles: z.array(z.object({ startDate: IsoDate, dates: z.array(IsoDate) })),
+  isMuted: z.boolean(),
+});
+export type Pattern = z.infer<typeof Pattern>;
+
 export const ApiError = z.object({ error: z.string() });

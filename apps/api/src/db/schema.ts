@@ -116,3 +116,10 @@ export const markers = pgTable(
   },
   (table) => [index().on(table.sessionId)],
 );
+
+/** Patterns are worked out on every read, so only the muting is stored. */
+export const patternMutes = pgTable(
+  'pattern_mutes',
+  { sessionId: sessionId(), patternKey: text('pattern_key').notNull() },
+  (table) => [primaryKey({ columns: [table.sessionId, table.patternKey] })],
+);

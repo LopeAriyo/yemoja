@@ -28,6 +28,12 @@ CREATE TABLE "change_markers" (
 	"name" text NOT NULL
 );
 --> statement-breakpoint
+CREATE TABLE "pattern_mutes" (
+	"session_id" text NOT NULL,
+	"pattern_key" text NOT NULL,
+	CONSTRAINT "pattern_mutes_session_id_pattern_key_pk" PRIMARY KEY("session_id","pattern_key")
+);
+--> statement-breakpoint
 CREATE TABLE "period_days" (
 	"period_id" text NOT NULL,
 	"date" date NOT NULL,
@@ -71,6 +77,7 @@ CREATE TABLE "voice_notes" (
 ALTER TABLE "entries" ADD CONSTRAINT "entries_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "journals" ADD CONSTRAINT "journals_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "change_markers" ADD CONSTRAINT "change_markers_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "pattern_mutes" ADD CONSTRAINT "pattern_mutes_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "period_days" ADD CONSTRAINT "period_days_period_id_periods_id_fk" FOREIGN KEY ("period_id") REFERENCES "public"."periods"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "periods" ADD CONSTRAINT "periods_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "tasks" ADD CONSTRAINT "tasks_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
