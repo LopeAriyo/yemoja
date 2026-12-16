@@ -206,6 +206,23 @@ export const OptionGroup = z.object({
 });
 export type OptionGroup = z.infer<typeof OptionGroup>;
 
+export const Journal = z.object({
+  id: z.string(),
+  name: z.string(),
+  description: z.string(),
+  /** Off covers both never added and archived. Entries are kept either way. */
+  isActive: z.boolean(),
+  hiddenOptions: z.array(z.string()),
+  groups: z.array(OptionGroup),
+});
+export type Journal = z.infer<typeof Journal>;
+
+export const JournalUpdate = z.object({
+  isActive: z.boolean().optional(),
+  hiddenOptions: z.array(z.string().max(40)).max(250).optional(),
+});
+export type JournalUpdate = z.infer<typeof JournalUpdate>;
+
 export const Selection = z.object({
   option: z.string().max(40),
   details: z.record(z.string().max(40), z.string().max(40)),
@@ -215,6 +232,17 @@ export type Selection = z.infer<typeof Selection>;
 /** The two entries with a time of day of their own. */
 export const Moment = z.enum(['morning', 'evening']);
 export type Moment = z.infer<typeof Moment>;
+
+export const MomentCard = z.object({
+  id: Moment,
+  question: z.string(),
+  journalId: z.string(),
+  /** The groups that suit this time of day, in order. */
+  groupIds: z.array(z.string()),
+  /** Today's entry, once there is one. */
+  entryId: z.string().nullable(),
+});
+export type MomentCard = z.infer<typeof MomentCard>;
 
 export const Measures = z.record(z.string().max(40), z.number());
 export type Measures = z.infer<typeof Measures>;
@@ -245,6 +273,14 @@ export const Entry = EntryInput.extend({
   mood: z.string().nullable(),
 });
 export type Entry = z.infer<typeof Entry>;
+
+export const CheckInInput = z.object({
+  mood: z.string().max(40).nullable(),
+  energy: z.string().max(40).nullable(),
+  pain: z.string().max(40).nullable(),
+  note: Note,
+});
+export type CheckInInput = z.infer<typeof CheckInInput>;
 
 export const MonthDay = z.object({
   date: IsoDate,

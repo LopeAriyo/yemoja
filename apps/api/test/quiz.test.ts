@@ -1,4 +1,4 @@
-import type { QuizAnswers, Session } from '@yemoja/contract';
+import type { Journal, QuizAnswers, Session } from '@yemoja/contract';
 import { describe, expect, it } from 'vitest';
 
 import { createClient } from './client';
@@ -18,6 +18,12 @@ describe('the sign up quiz', () => {
     const { call } = await signUp();
     const { persona } = await call<Session>('GET', '/session');
     expect(persona).toMatchObject({ name: 'Ada', age: 29, focus: 'Regular cycles' });
+  });
+
+  it('leaves the choice of journals for inside the app', async () => {
+    const { call } = await signUp();
+    const journals = await call<Journal[]>('GET', '/journals');
+    expect(journals.filter(({ isActive }) => isActive)).toEqual([]);
   });
 
   it('turns away answers that make no sense', async () => {
