@@ -1,8 +1,10 @@
 import type { CycleView } from '@yemoja/contract';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { useState, type ReactNode } from 'react';
+import { Text } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { CycleWheel } from '@/components/cycle/CycleWheel';
 import { CycleChart } from '@/components/insights/CycleChart';
 import { LayerKeys } from '@/components/insights/LayerKeys';
 import { ThemeProvider } from '@/theme/ThemeProvider';
@@ -16,6 +18,21 @@ const wrapper = ({ children }: { children: ReactNode }) => (
     <ThemeProvider>{children}</ThemeProvider>
   </GestureHandlerRootView>
 );
+
+function Wheel({ startAt }: { startAt: number }) {
+  const [day, setDay] = useState(startAt);
+  return (
+    <CycleWheel
+      length={28}
+      selectedDay={day}
+      onSelectDay={setDay}
+      valueText={`Day ${day}`}
+      size={300}
+      flows={['heavy', 'light']}
+      renderCard={() => <Text>{day}</Text>}
+    />
+  );
+}
 
 function Chart({ startAt }: { startAt: number }) {
   const [day, setDay] = useState(startAt);
@@ -35,6 +52,23 @@ function Chart({ startAt }: { startAt: number }) {
 const swipe = (name: string, actionName: 'increment' | 'decrement') =>
   fireEvent(screen.getByRole('slider', { name }), 'accessibilityAction', { nativeEvent: { actionName } });
 const readOut = (name: string) => screen.getByRole('slider', { name }).props['aria-valuetext'];
+
+describe('the cycle wheel with a screen reader', () => {
+  test('moves a day at a time and reads the day out', async () => {
+    await render(<Wheel startAt={11} />, { wrapper });
+    await swipe('Cycle day', 'increment');
+    expect(readOut('Cycle day')).toBe('Day 12');
+    await swipe('Cycle day', 'decrement');
+    await swipe('Cycle day', 'decrement');
+    expect(readOut('Cycle day')).toBe('Day 10');
+  });
+
+  test('stops at both ends', async () => {
+    await render(<Wheel startAt={28} />, { wrapper });
+    await swipe('Cycle day', 'increment');
+    expect(readOut('Cycle day')).toBe('Day 28');
+  });
+});
 
 describe('the cycle graph', () => {
   test('moves a day at a time with a screen reader, and stops at the last day', async () => {
