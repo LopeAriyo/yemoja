@@ -37,6 +37,7 @@ function Navigator() {
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colours.page } }}>
       <Stack.Screen name="index" options={{ title: 'Yemoja' }} />
       <Stack.Screen name="sign-in" options={{ title: 'Sign in' }} />
+      <Stack.Screen name="sign-up" options={{ title: 'Sign up' }} />
       <Stack.Protected guard={session !== null}>
         <Stack.Screen name="(app)" />
       </Stack.Protected>

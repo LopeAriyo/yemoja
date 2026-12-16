@@ -4,13 +4,14 @@ import type { Session, SessionInput } from '@yemoja/contract';
 import { createContext, use, useEffect, useState, type ReactNode } from 'react';
 
 import { ApiError, request, setToken } from './api';
+import { saveOwnAccount } from './accounts';
 
 const STORAGE_KEY = 'yemoja-session';
 
 interface SessionContextValue {
   /** Undefined until storage has been read. */
   session: Session | null | undefined;
-  /** Signs in as someone on the list. */
+  /** Signs in as someone on the list, or signs up with the quiz. */
   start: (input: SessionInput) => Promise<void>;
   signOut: () => Promise<void>;
 }
@@ -67,6 +68,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     session,
     start: async (input) => {
       const next = await request<Session>('POST', '/sessions', input);
+      if ('quiz' in input) await saveOwnAccount({ persona: next.persona, quiz: input.quiz });
       await keep(next);
     },
     signOut: async () => {

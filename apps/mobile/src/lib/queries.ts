@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import type { Persona } from '@yemoja/contract';
+import type { Persona, Quiz } from '@yemoja/contract';
 
 import { request } from './api';
+import { loadOwnAccounts } from './accounts';
 
 const get = <Result>(path: string) => ({
   queryKey: [path],
@@ -9,3 +10,6 @@ const get = <Result>(path: string) => ({
 });
 
 export const usePersonas = () => useQuery(get<Persona[]>('/personas'));
+export const useQuiz = () => useQuery(get<Quiz>('/quiz'));
+/** The accounts signed up for on this device, newest first. */
+export const useOwnAccounts = () => useQuery({ queryKey: ['own-accounts'], queryFn: loadOwnAccounts });

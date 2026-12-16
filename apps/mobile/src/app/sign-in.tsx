@@ -6,7 +6,7 @@ import { Text } from 'react-native';
 import { Card } from '@/components/ui/Card';
 import { EntryScreen } from '@/components/ui/EntryScreen';
 import { ErrorText, Loaded } from '@/components/ui/Status';
-import { usePersonas } from '@/lib/queries';
+import { useOwnAccounts, usePersonas } from '@/lib/queries';
 import { useSession } from '@/lib/session';
 
 interface PersonCardProps {
@@ -27,10 +27,19 @@ function PersonCard({ persona: { name, age, focus, story }, isStarting, onPress 
   );
 }
 
+function GroupHeading({ children }: { children: string }) {
+  return (
+    <Text role="heading" aria-level={2} className="type-h2 mt-2 text-ink">
+      {children}
+    </Text>
+  );
+}
+
 export default function SignInScreen() {
   const router = useRouter();
   const { start } = useSession();
   const personas = usePersonas();
+  const own = useOwnAccounts().data ?? [];
   const signIn = useMutation({
     mutationFn: ({ input }: { id: string; input: SessionInput }) => start(input),
     onSuccess: () => {
@@ -52,6 +61,13 @@ export default function SignInScreen() {
     <EntryScreen title="Sign in" onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))}>
       <Text className="type-body text-ink">Choose who to continue as. You don’t need a password.</Text>
       <ErrorText error={signIn.error} />
+      {own.length > 0 && (
+        <>
+          <GroupHeading>Your accounts</GroupHeading>
+          {own.map(({ persona, quiz }) => renderPerson(persona, { quiz }))}
+          <GroupHeading>People to explore</GroupHeading>
+        </>
+      )}
       <Loaded query={personas}>
         {(people) => people.map((persona) => renderPerson(persona, { personaId: persona.id }))}
       </Loaded>

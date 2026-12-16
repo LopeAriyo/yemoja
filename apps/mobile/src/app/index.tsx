@@ -29,6 +29,7 @@ export default function WelcomeScreen() {
         <Text className="type-body text-center text-ink">Your new favourite period tracker</Text>
       </View>
       <View className="h-[20%] w-full items-center gap-4 pt-2">
+        <Button label="Sign Up" onPress={() => router.push('/sign-up')} />
         <Button label="Sign In" variant="secondary" onPress={() => router.push('/sign-in')} />
       </View>
     </View>

@@ -1,4 +1,4 @@
-import type { Persona, Session } from '@yemoja/contract';
+import type { Persona, Quiz, Session, SessionInput } from '@yemoja/contract';
 
 /** Stands in for the API, the one thing these tests cannot reach. */
 export interface Call {
@@ -17,12 +17,27 @@ export const AMARA: Persona = {
   story: 'Marketing coordinator.',
 };
 
-export const createSession = (): Session => ({
-  id: 'session-1',
-  persona: AMARA,
-  today: '2026-12-16',
-  expiresAt: '2026-12-17T10:00:00Z',
-});
+export const QUIZ: Quiz = {
+  signs: [
+    { id: 'acne', label: 'Acne' },
+    { id: 'bloating', label: 'Bloating' },
+  ],
+};
+
+export const createSession = (body: unknown): Session => {
+  const input = body as SessionInput;
+  const persona =
+    'quiz' in input
+      ? {
+          id: `own-${input.quiz.name}`,
+          name: input.quiz.name,
+          age: input.quiz.age,
+          focus: 'Regular cycles',
+          story: 'Heavy periods.',
+        }
+      : AMARA;
+  return { id: 'session-1', persona, today: '2026-12-16', expiresAt: '2026-12-17T10:00:00Z' };
+};
 
 /** Answers by method and path. Anything not listed fails the way the API would. */
 export function mockServer(replies: Record<string, Reply>) {
