@@ -13,3 +13,6 @@ export const FLOW_COLOURS = {
   heavy: 'flow-heavy',
   super_heavy: 'flow-super',
 } as const satisfies Record<Flow, string>;
+
+export const toOptions = <Id extends string>(labels: Record<Id, string>) =>
+  (Object.entries(labels) as [Id, string][]).map(([id, label]) => ({ id, label }));

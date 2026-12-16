@@ -14,4 +14,19 @@ export const FLOWS = ['light', 'medium', 'heavy', 'super_heavy'] as const;
 export const Flow = z.enum(FLOWS);
 export type Flow = z.infer<typeof Flow>;
 
+// Journal
+
+/** Something recorded as a number. */
+export const Measure = z.object({
+  id: z.string(),
+  label: z.string(),
+  unit: z.string(),
+  min: z.number(),
+  max: z.number(),
+  step: z.number(),
+  /** Where the plus and minus buttons begin. */
+  start: z.number(),
+});
+export type Measure = z.infer<typeof Measure>;
+
 export const ApiError = z.object({ error: z.string() });
