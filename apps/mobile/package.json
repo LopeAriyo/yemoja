@@ -36,6 +36,8 @@
     "react-native-worklets": "0.13.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
     "@storybook/addon-a11y": "^11.0.6",
     "@storybook/addon-docs": "^11.0.6",
     "@storybook/react-native-web-vite": "^11.0.6",
@@ -61,6 +63,7 @@
     "check-types": "tsc --noEmit",
     "lint": "expo lint",
     "test": "jest",
+    "test:e2e": "playwright test",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
@@ -73,6 +76,10 @@
     },
     "setupFiles": [
       "<rootDir>/jest.setup.js"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "<rootDir>/e2e/"
     ],
     "resolver": "react-native-reanimated/jest/resolver.js"
   }

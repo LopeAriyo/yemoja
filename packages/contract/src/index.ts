@@ -7,9 +7,7 @@ import { z } from 'zod';
 
 /** A calendar day as `yyyy-MM-dd`. No time, so a timezone can never move it. */
 export const IsoDate = z.iso.date();
-
 const Note = z.string().trim().max(1000);
-
 const Title = z.string().trim().min(1).max(120);
 
 // Personas and sessions
