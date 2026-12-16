@@ -1,4 +1,5 @@
 import type {
+  Card,
   Collection,
   Flow,
   Helpful,
@@ -7,12 +8,23 @@ import type {
   Moment,
   Recurrence,
   ReportSection,
+  ReviewItem,
   Selection,
   SuggestionState,
   TaskStatus,
   TaskType,
 } from '@yemoja/contract';
-import { boolean, date, index, jsonb, pgTable, primaryKey, text, timestamp } from 'drizzle-orm/pg-core';
+import {
+  boolean,
+  date,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+} from 'drizzle-orm/pg-core';
 
 import type { PersonaConfig } from '../content/personas';
 
@@ -102,6 +114,7 @@ export const tasks = pgTable(
     recurrence: text('recurrence').$type<Recurrence>().notNull(),
     status: text('status').$type<TaskStatus>().notNull(),
     notes: text('notes').notNull(),
+    conversationId: text('conversation_id').references(() => conversations.id, { onDelete: 'set null' }),
   },
   (table) => [index().on(table.sessionId)],
 );
@@ -149,4 +162,41 @@ export const reports = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [index().on(table.sessionId)],
+);
+
+export interface FlowState {
+  flow: string | null;
+  step: string | null;
+  /** What has been answered so far. */
+  data: Record<string, string>;
+  chips: { id: string; label: string }[];
+  review: { items: ReviewItem[] } | null;
+}
+
+export const conversations = pgTable(
+  'conversations',
+  {
+    id: id(),
+    sessionId: sessionId(),
+    title: text('title').notNull(),
+    date: date('date').notNull(),
+    state: jsonb('state').$type<FlowState>().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index().on(table.sessionId)],
+);
+
+export const messages = pgTable(
+  'messages',
+  {
+    id: id(),
+    conversationId: text('conversation_id')
+      .notNull()
+      .references(() => conversations.id, { onDelete: 'cascade' }),
+    position: integer('position').notNull(),
+    from: text('from').$type<'yemoja' | 'user'>().notNull(),
+    text: text('text').notNull(),
+    card: jsonb('card').$type<Card>(),
+  },
+  (table) => [index().on(table.conversationId)],
 );

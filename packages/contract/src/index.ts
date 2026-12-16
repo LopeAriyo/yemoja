@@ -153,7 +153,7 @@ export const TaskInput = z.object({
 });
 export type TaskInput = z.infer<typeof TaskInput>;
 
-export const Task = TaskInput.extend({ id: z.string() });
+export const Task = TaskInput.extend({ id: z.string(), conversationId: z.string().nullable() });
 export type Task = z.infer<typeof Task>;
 
 export const MarkerInput = z.object({
@@ -517,5 +517,72 @@ export const Home = z.object({
   checkIn: z.object({ isDone: z.boolean(), groups: z.array(OptionGroup) }),
 });
 export type Home = z.infer<typeof Home>;
+
+// Chat
+
+export const Card = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('summary'), title: z.string(), lines: z.array(z.string()) }),
+  z.object({ kind: z.literal('recipe'), title: z.string(), lines: z.array(z.string()) }),
+  z.object({ kind: z.literal('draft'), title: z.string(), text: z.string() }),
+  z.object({ kind: z.literal('task'), title: z.string(), taskId: z.string(), date: IsoDate }),
+  z.object({ kind: z.literal('report'), title: z.string(), reportId: z.string() }),
+]);
+export type Card = z.infer<typeof Card>;
+
+export const Message = z.object({
+  id: z.string(),
+  from: z.enum(['yemoja', 'user']),
+  text: z.string(),
+  card: Card.nullable(),
+});
+export type Message = z.infer<typeof Message>;
+
+export const Chip = z.object({ id: z.string(), label: z.string() });
+export type Chip = z.infer<typeof Chip>;
+
+export const ReviewItem = z.object({
+  id: z.string(),
+  type: TaskType,
+  title: Title,
+  dueDate: IsoDate,
+  notes: z.string().max(2000),
+  status: TaskStatus,
+  isIncluded: z.boolean(),
+});
+export type ReviewItem = z.infer<typeof ReviewItem>;
+
+export const ConversationSummary = z.object({
+  id: z.string(),
+  title: z.string(),
+  preview: z.string(),
+  date: IsoDate,
+});
+export type ConversationSummary = z.infer<typeof ConversationSummary>;
+
+export const Conversation = z.object({
+  id: z.string(),
+  title: z.string(),
+  messages: z.array(Message),
+  chips: z.array(Chip),
+  /** Set when an automation is waiting for a yes. Nothing is saved before it. */
+  review: z.object({ items: z.array(ReviewItem) }).nullable(),
+});
+export type Conversation = z.infer<typeof Conversation>;
+
+export const ConversationInput = z.object({
+  suggestionKey: z.string().max(120).optional(),
+  taskId: z.string().max(60).optional(),
+  text: z.string().trim().min(1).max(500).optional(),
+});
+export type ConversationInput = z.infer<typeof ConversationInput>;
+
+export const MessageInput = z.union([
+  z.object({ text: z.string().trim().min(1).max(500) }),
+  z.object({ chip: z.string().max(60) }),
+]);
+export type MessageInput = z.infer<typeof MessageInput>;
+
+export const ReviewInput = z.object({ items: z.array(ReviewItem).max(10) });
+export type ReviewInput = z.infer<typeof ReviewInput>;
 
 export const ApiError = z.object({ error: z.string() });

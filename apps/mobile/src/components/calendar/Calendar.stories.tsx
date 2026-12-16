@@ -35,6 +35,7 @@ export const HealthTask: Story = {
         notes: '',
         recurrence: 'none',
         status: 'to_do',
+        conversationId: null,
       }}
     />
   ),

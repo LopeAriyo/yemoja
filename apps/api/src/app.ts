@@ -15,6 +15,7 @@ import { isTimezone, localNow } from './domain/dates';
 import { buildRecentReport } from './domain/report';
 import { createLimiter } from './limits';
 import { calendar } from './routes/calendar';
+import { chat } from './routes/chat';
 import { home } from './routes/home';
 import { getReport, insights, renderReport } from './routes/insights';
 import { journal } from './routes/journal';
@@ -115,7 +116,14 @@ export function createApp({
     if (!session) fail(401, 'This demo has ended. Sign in to start again.');
     if (context.req.method === 'POST') {
       // Room for any real demo, and a ceiling for a script that keeps posting.
-      for (const source of [table.entries, table.tasks, table.periods, table.markers, table.reports]) {
+      for (const source of [
+        table.entries,
+        table.tasks,
+        table.conversations,
+        table.periods,
+        table.markers,
+        table.reports,
+      ]) {
         const [total] = await db
           .select({ rows: count() })
           .from(source)
@@ -170,7 +178,7 @@ export function createApp({
     return sendPdf(context, report);
   });
 
-  for (const tab of [home, calendar, journal, insights]) sandbox.route('/', tab);
+  for (const tab of [home, calendar, journal, insights, chat]) sandbox.route('/', tab);
   app.route('/', sandbox);
   return app;
 }

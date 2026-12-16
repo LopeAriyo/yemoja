@@ -177,6 +177,7 @@ it('HOM-4: brings a snoozed card back on its day', () => {
     recurrence: 'none',
     status: 'to_do',
     notes: '',
+    conversationId: null,
   } as const;
   const cardsOn = (today: string) =>
     getVisibleSuggestions(

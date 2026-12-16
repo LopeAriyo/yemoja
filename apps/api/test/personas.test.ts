@@ -102,5 +102,7 @@ it('Imani’s cycles and skin only change after she stops the pill', async () =>
 it('describes itself with OpenAPI', async () => {
   const { app } = await createClient('amara');
   const spec = (await (await app.request('/openapi.json')).json()) as { paths: object };
-  expect(Object.keys(spec.paths)).toEqual(expect.arrayContaining(['/personas', '/sessions']));
+  expect(Object.keys(spec.paths)).toEqual(
+    expect.arrayContaining(['/sessions', '/home', '/calendar', '/entries', '/insights', '/conversations']),
+  );
 });

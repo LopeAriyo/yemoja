@@ -1,3 +1,12 @@
+CREATE TABLE "conversations" (
+	"id" text PRIMARY KEY NOT NULL,
+	"session_id" text NOT NULL,
+	"title" text NOT NULL,
+	"date" date NOT NULL,
+	"state" jsonb NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE "entries" (
 	"id" text PRIMARY KEY NOT NULL,
 	"session_id" text NOT NULL,
@@ -26,6 +35,15 @@ CREATE TABLE "change_markers" (
 	"kind" text NOT NULL,
 	"action" text NOT NULL,
 	"name" text NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "messages" (
+	"id" text PRIMARY KEY NOT NULL,
+	"conversation_id" text NOT NULL,
+	"position" integer NOT NULL,
+	"from" text NOT NULL,
+	"text" text NOT NULL,
+	"card" jsonb
 );
 --> statement-breakpoint
 CREATE TABLE "pattern_mutes" (
@@ -82,7 +100,8 @@ CREATE TABLE "tasks" (
 	"due_date" date NOT NULL,
 	"recurrence" text NOT NULL,
 	"status" text NOT NULL,
-	"notes" text NOT NULL
+	"notes" text NOT NULL,
+	"conversation_id" text
 );
 --> statement-breakpoint
 CREATE TABLE "voice_notes" (
@@ -91,18 +110,23 @@ CREATE TABLE "voice_notes" (
 	"script_id" text
 );
 --> statement-breakpoint
+ALTER TABLE "conversations" ADD CONSTRAINT "conversations_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "entries" ADD CONSTRAINT "entries_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "journals" ADD CONSTRAINT "journals_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "change_markers" ADD CONSTRAINT "change_markers_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "messages" ADD CONSTRAINT "messages_conversation_id_conversations_id_fk" FOREIGN KEY ("conversation_id") REFERENCES "public"."conversations"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "pattern_mutes" ADD CONSTRAINT "pattern_mutes_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "period_days" ADD CONSTRAINT "period_days_period_id_periods_id_fk" FOREIGN KEY ("period_id") REFERENCES "public"."periods"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "periods" ADD CONSTRAINT "periods_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "reports" ADD CONSTRAINT "reports_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "suggestion_states" ADD CONSTRAINT "suggestion_states_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "tasks" ADD CONSTRAINT "tasks_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "tasks" ADD CONSTRAINT "tasks_conversation_id_conversations_id_fk" FOREIGN KEY ("conversation_id") REFERENCES "public"."conversations"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "voice_notes" ADD CONSTRAINT "voice_notes_entry_id_entries_id_fk" FOREIGN KEY ("entry_id") REFERENCES "public"."entries"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+CREATE INDEX "conversations_session_id_index" ON "conversations" USING btree ("session_id");--> statement-breakpoint
 CREATE INDEX "entries_session_id_date_index" ON "entries" USING btree ("session_id","date");--> statement-breakpoint
 CREATE INDEX "change_markers_session_id_index" ON "change_markers" USING btree ("session_id");--> statement-breakpoint
+CREATE INDEX "messages_conversation_id_index" ON "messages" USING btree ("conversation_id");--> statement-breakpoint
 CREATE INDEX "periods_session_id_index" ON "periods" USING btree ("session_id");--> statement-breakpoint
 CREATE INDEX "reports_session_id_index" ON "reports" USING btree ("session_id");--> statement-breakpoint
 CREATE INDEX "tasks_session_id_index" ON "tasks" USING btree ("session_id");
