@@ -45,6 +45,7 @@ export function TabScreen({ title, children, footer, isFixed = false, scrollRef 
         title={title}
         right={
           <View className="flex-row">
+            <IconButton isNarrow icon="settings" label="Settings" onPress={() => router.push('/settings')} />
             <IconButton isNarrow icon="user" label="Account" onPress={() => router.push('/account')} />
           </View>
         }>

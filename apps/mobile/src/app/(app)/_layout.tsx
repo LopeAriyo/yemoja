@@ -13,6 +13,7 @@ const MODALS = [
   'marker',
   'period',
   'report',
+  'settings',
   'task',
   'voice',
 ];
