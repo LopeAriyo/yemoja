@@ -1,7 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
-import type { Persona, Quiz } from '@yemoja/contract';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { DayLog, Month, Persona, Quiz } from '@yemoja/contract';
 
-import { request } from './api';
+import { request, type Method } from './api';
 import { loadOwnAccounts } from './accounts';
 
 const get = <Result>(path: string) => ({
@@ -13,3 +13,26 @@ export const usePersonas = () => useQuery(get<Persona[]>('/personas'));
 export const useQuiz = () => useQuery(get<Quiz>('/quiz'));
 /** The accounts signed up for on this device, newest first. */
 export const useOwnAccounts = () => useQuery({ queryKey: ['own-accounts'], queryFn: loadOwnAccounts });
+/** Every month at once, so the calendar can scroll without waiting. */
+export const useCalendar = () => useQuery(get<Month>('/calendar'));
+const search = (text: string) => (text.trim() ? `?search=${encodeURIComponent(text.trim())}` : '');
+export const useHistory = (text: string) =>
+  useQuery({ ...get<DayLog[]>(`/history${search(text)}`), placeholderData: keepPreviousData });
+
+interface SendInput {
+  method: Exclude<Method, 'GET'>;
+  path: string;
+  body?: unknown;
+}
+
+/**
+ * Sends a change, then refreshes everything on screen. One change can move the
+ * prediction, the patterns and the cards, and only the server knows which.
+ */
+export function useSend<Result = { ok: true }>() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ method, path, body }: SendInput) => request<Result>(method, path, body),
+    onSuccess: () => client.invalidateQueries(),
+  });
+}

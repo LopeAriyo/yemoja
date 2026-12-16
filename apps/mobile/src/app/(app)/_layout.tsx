@@ -4,7 +4,7 @@ import { useColours } from '@/theme/ThemeProvider';
 
 export const unstable_settings = { anchor: '(tabs)' };
 
-const MODALS = ['account'];
+const MODALS = ['account', 'marker', 'period'];
 
 export default function AppLayout() {
   const colours = useColours();
@@ -12,6 +12,15 @@ export default function AppLayout() {
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colours.page } }}>
       <Stack.Screen name="(tabs)" />
+      {/* Draws its own slide and backdrop, so what is behind stays in view. */}
+      <Stack.Screen
+        name="day"
+        options={{
+          presentation: 'transparentModal',
+          animation: 'none',
+          contentStyle: { backgroundColor: 'transparent' },
+        }}
+      />
       {MODALS.map((name) => (
         <Stack.Screen key={name} name={name} options={{ presentation: 'fullScreenModal' }} />
       ))}

@@ -9,7 +9,10 @@ export interface Tab {
 }
 
 /** In the order they sit. Home is in the middle, and is still where the app opens. */
-export const TABS: Tab[] = [{ name: 'home', title: 'Home', icon: 'home' }];
+export const TABS: Tab[] = [
+  { name: 'calendar', title: 'Calendar', icon: 'calendar' },
+  { name: 'home', title: 'Home', icon: 'home' },
+];
 
 export const TAB_LABEL = { fontFamily: 'Montserrat_600SemiBold', fontSize: 10, lineHeight: 14 };
 
