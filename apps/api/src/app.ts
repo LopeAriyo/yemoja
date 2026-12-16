@@ -14,6 +14,7 @@ import { isTimezone, localNow } from './domain/dates';
 import { createLimiter } from './limits';
 import { calendar } from './routes/calendar';
 import { home } from './routes/home';
+import { insights } from './routes/insights';
 import { journal } from './routes/journal';
 import { createSession, findSession, type SessionRow } from './store';
 
@@ -142,7 +143,7 @@ export function createApp({
     },
   );
 
-  for (const tab of [home, calendar, journal]) sandbox.route('/', tab);
+  for (const tab of [home, calendar, journal, insights]) sandbox.route('/', tab);
   app.route('/', sandbox);
   return app;
 }

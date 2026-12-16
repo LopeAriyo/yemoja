@@ -1,4 +1,4 @@
-import type { Journal, QuizAnswers, Session } from '@yemoja/contract';
+import type { Insights, Journal, Quiz, QuizAnswers, Session } from '@yemoja/contract';
 import { describe, expect, it } from 'vitest';
 
 import { createClient } from './client';
@@ -18,12 +18,39 @@ describe('the sign up quiz', () => {
     const { call } = await signUp();
     const { persona } = await call<Session>('GET', '/session');
     expect(persona).toMatchObject({ name: 'Ada', age: 29, focus: 'Regular cycles' });
+    const { patterns, cycles } = await call<Insights>('GET', '/insights');
+    expect(patterns.map(({ title }) => title)).toContain('Acne before your period');
+    expect(cycles.length).toBeGreaterThanOrEqual(6);
   });
 
   it('leaves the choice of journals for inside the app', async () => {
     const { call } = await signUp();
     const journals = await call<Journal[]>('GET', '/journals');
     expect(journals.filter(({ isActive }) => isActive)).toEqual([]);
+  });
+
+  it('gives the same account the same data every time they sign in', async () => {
+    const load = async () => (await signUp()).call<Insights>('GET', '/insights');
+    expect(await load()).toEqual(await load());
+  });
+
+  it('shows every sign that was picked, even three moods at once', async () => {
+    const { call } = await signUp({ signs: ['mood_sad', 'mood_irritable', 'mood_anxious'] });
+    const { patterns } = await call<Insights>('GET', '/insights');
+    expect(patterns.map(({ key }) => key)).toEqual(
+      expect.arrayContaining(['mood_sad:before', 'mood_irritable:before', 'mood_anxious:before']),
+    );
+  });
+
+  it('works for every sign it offers', async () => {
+    const { call } = await createClient('hannah');
+    const { signs } = await call<Quiz>('GET', '/quiz');
+    expect(signs.length).toBeGreaterThanOrEqual(8);
+    for (const { id } of signs) {
+      const client = await signUp({ signs: [id] });
+      const { patterns } = await client.call<Insights>('GET', '/insights');
+      expect(patterns.map(({ key }) => key)).toContain(`${id}:before`);
+    }
   });
 
   it('turns away answers that make no sense', async () => {

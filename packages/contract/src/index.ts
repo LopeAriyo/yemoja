@@ -343,4 +343,125 @@ export const Pattern = z.object({
 });
 export type Pattern = z.infer<typeof Pattern>;
 
+/** One bar in the cycle history. */
+export const CycleBar = z.object({
+  startDate: IsoDate,
+  /** Null for the cycle in progress, whose length is only expected. */
+  endDate: IsoDate.nullable(),
+  length: z.number(),
+  periodLength: z.number(),
+  /** An estimate, counted back from the end. */
+  ovulationDay: z.number(),
+  /** One for each day of the period. Null where nothing was tracked. */
+  flows: z.array(Flow.nullable()),
+  /** The mood on each of those days. */
+  moods: z.array(z.string().nullable()),
+  /** Which day today is, for the cycle in progress. */
+  today: z.number().nullable(),
+});
+export type CycleBar = z.infer<typeof CycleBar>;
+
+/** Every logged value of one measure, such as sleep, over a cycle. */
+export const Trend = z.object({
+  id: z.string(),
+  label: z.string(),
+  summary: z.string(),
+  unit: z.string(),
+  days: z.array(z.object({ date: IsoDate, value: z.number().nullable() })),
+});
+export type Trend = z.infer<typeof Trend>;
+
+/** A phase, and the days it covers. Both ends count, and 1 is the first day. */
+export const PhaseBand = z.object({
+  phase: z.string(),
+  from: z.number(),
+  to: z.number(),
+  /** What the hormones usually do in it. */
+  summary: z.string(),
+});
+export type PhaseBand = z.infer<typeof PhaseBand>;
+
+/** Lowest first. */
+export const EnergyLevel = z.enum(['fatigue', 'energy_low', 'energy_steady', 'energy_high']);
+export type EnergyLevel = z.infer<typeof EnergyLevel>;
+
+export const CycleViewDay = z.object({
+  date: IsoDate,
+  mood: z.string().nullable(),
+  /** From 1, the lowest, to 5. Only for placing a mood up or down a chart. */
+  score: z.number().nullable(),
+  flow: Flow.nullable(),
+  /** The lowest logged that day. */
+  energy: EnergyLevel.nullable(),
+  /** Everything else logged that day, by name. */
+  logged: z.array(z.string()),
+  isFuture: z.boolean(),
+});
+export type CycleViewDay = z.infer<typeof CycleViewDay>;
+
+/** One cycle, day by day, with the hormones behind it. The levels are textbook, not measured. */
+export const CycleView = z.object({
+  from: IsoDate,
+  to: IsoDate,
+  /** Which day today is, for the cycle in progress. */
+  today: z.number().nullable(),
+  headline: z.string(),
+  comparison: z.string(),
+  bands: z.array(PhaseBand),
+  hormones: z.array(
+    z.object({
+      id: z.enum(['oestrogen', 'progesterone', 'lh', 'fsh']),
+      label: z.string(),
+      /** From 0 to 1. Days can fall part way through. */
+      points: z.array(z.object({ day: z.number(), level: z.number() })),
+    }),
+  ),
+  days: z.array(CycleViewDay),
+  /** What was logged on the most days, apart from moods. */
+  mostLogged: z.array(z.object({ id: z.string(), label: z.string(), days: z.number() })),
+  /** Only the measures logged in this cycle. */
+  trends: z.array(Trend),
+  hasEarlier: z.boolean(),
+});
+export type CycleView = z.infer<typeof CycleView>;
+
+/** Two things that keep turning up together, and what the NHS says about them. */
+export const Connection = z.object({
+  id: z.enum(['mood_before', 'energy_heavy', 'mood_during']),
+  title: z.string(),
+  evidence: z.string(),
+  explanation: z.string(),
+  source: z.object({ label: z.string(), url: z.url() }),
+  /** The latest time it happened, as a cycle to step back to and a day in it. */
+  example: z.object({ back: z.number(), day: z.number() }),
+});
+export type Connection = z.infer<typeof Connection>;
+
+/** One figure worked out from the last few cycles, and whether it is typical. */
+export const CycleStat = z.object({
+  id: z.enum(['cycle', 'variation', 'period']),
+  label: z.string(),
+  days: z.number(),
+  note: z.string(),
+  /** Null where there is no agreed range to compare with. */
+  isTypical: z.boolean().nullable(),
+});
+export type CycleStat = z.infer<typeof CycleStat>;
+
+export const Insights = z.object({
+  stats: z.array(CycleStat),
+  /** How many cycles the stats come from. */
+  statCycles: z.number(),
+  connections: z.array(Connection),
+  /** Newest first, starting with the one in progress. */
+  cycles: z.array(CycleBar),
+  /** The first day the symptom counts start from. They run up to today. */
+  symptomsFrom: IsoDate,
+  /** Days logged for each symptom, in the order of `phases`. */
+  phases: z.array(z.string()),
+  symptoms: z.array(z.object({ id: z.string(), label: z.string(), counts: z.array(z.number()) })),
+  patterns: z.array(Pattern),
+});
+export type Insights = z.infer<typeof Insights>;
+
 export const ApiError = z.object({ error: z.string() });
