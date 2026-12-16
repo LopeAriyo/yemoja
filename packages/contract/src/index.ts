@@ -246,4 +246,41 @@ export const Entry = EntryInput.extend({
 });
 export type Entry = z.infer<typeof Entry>;
 
+export const MonthDay = z.object({
+  date: IsoDate,
+  cycleDay: z.number().nullable(),
+  flow: Flow.nullable(),
+  /** The id of the mood logged that day, such as mood_good. */
+  mood: z.string().nullable(),
+  isPredicted: z.boolean(),
+  symptoms: z.array(z.string()),
+  taskCount: z.number(),
+  markerCount: z.number(),
+});
+export type MonthDay = z.infer<typeof MonthDay>;
+
+export const Month = z.object({
+  days: z.array(MonthDay),
+  periods: z.array(Period),
+  tasks: z.array(Task),
+  markers: z.array(Marker),
+  entries: z.array(Entry),
+  prediction: Prediction.nullable(),
+  /** The next three periods, at the usual length and spacing. */
+  predictedPeriods: z.array(z.object({ startDate: IsoDate, endDate: IsoDate })),
+});
+export type Month = z.infer<typeof Month>;
+
+/** Everything logged on one day, across every journal. */
+export const DayLog = z.object({
+  date: IsoDate,
+  flow: Flow.nullable(),
+  mood: z.string().nullable(),
+  title: z.string(),
+  details: z.array(z.string()),
+  hasTyped: z.boolean(),
+  hasVoice: z.boolean(),
+});
+export type DayLog = z.infer<typeof DayLog>;
+
 export const ApiError = z.object({ error: z.string() });

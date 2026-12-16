@@ -12,6 +12,7 @@ import type { Database } from './db/client';
 import * as table from './db/schema';
 import { isTimezone, localNow } from './domain/dates';
 import { createLimiter } from './limits';
+import { calendar } from './routes/calendar';
 import { createSession, findSession, type SessionRow } from './store';
 
 interface AppOptions {
@@ -139,6 +140,7 @@ export function createApp({
     },
   );
 
+  for (const tab of [calendar]) sandbox.route('/', tab);
   app.route('/', sandbox);
   return app;
 }
