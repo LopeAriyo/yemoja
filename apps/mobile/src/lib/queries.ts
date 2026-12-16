@@ -1,7 +1,9 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
+  CycleView,
   DayLog,
   Entry,
+  Insights,
   Journal,
   MomentCard,
   Month,
@@ -36,6 +38,13 @@ export const useJournals = () => useQuery(get<Journal[]>('/journals'));
 export const useMoments = () => useQuery(get<MomentCard[]>('/moments'));
 export const useEntry = (id?: string) => useQuery({ ...get<Entry>(`/entries/${id}`), enabled: !!id });
 export const useVoiceScripts = () => useQuery(get<VoiceScript[]>('/voice/scripts'));
+export const useInsights = () => useQuery(get<Insights>('/insights'));
+/** Keeps the last one on screen while stepping back, so the page does not jump. */
+export const useCycleView = (back: number) =>
+  useQuery({
+    ...get<CycleView | null>(`/insights/cycle?back=${back}`),
+    placeholderData: keepPreviousData,
+  });
 
 interface SendInput {
   method: Exclude<Method, 'GET'>;

@@ -1,7 +1,9 @@
-import type { Flow } from '@yemoja/contract';
+import type { EnergyLevel, Flow } from '@yemoja/contract';
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 import { View } from 'react-native';
+import Svg from 'react-native-svg';
 
+import { Battery } from '@/components/insights/Battery';
 import { MomentCover } from '@/components/journal/MomentCards';
 import { JournalTile } from '@/components/journal/JournalTile';
 import { Droplet } from '@/components/ui/Droplet';
@@ -29,6 +31,7 @@ const MOODS = Object.keys(themes.light)
   .map((name) => name.replace('-', '_'))
   .filter(isMood);
 const FLOWS: (Flow | 'predicted')[] = ['light', 'medium', 'heavy', 'super_heavy', 'predicted'];
+const LEVELS: EnergyLevel[] = ['energy_low', 'energy_steady', 'energy_high'];
 
 /** Always one flat blue, the opposite of the mode it is in. Never yellow and never white. */
 export const Covers: Story = {
@@ -76,6 +79,17 @@ export const Marks: Story = {
           {FLOWS.map((flow) => (
             <Specimen key={flow} name={flow}>
               <Droplet flow={flow} size={56} />
+            </Specimen>
+          ))}
+        </Row>
+      </Group>
+      <Group title="Energy">
+        <Row>
+          {LEVELS.map((level) => (
+            <Specimen key={level} name={level}>
+              <Svg width={33} height={60} viewBox="-5.5 0 11 20" aria-hidden>
+                <Battery level={level} width={11} />
+              </Svg>
             </Specimen>
           ))}
         </Row>

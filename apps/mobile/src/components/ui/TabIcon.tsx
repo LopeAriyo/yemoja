@@ -13,6 +13,7 @@ export const TABS: Tab[] = [
   { name: 'calendar', title: 'Calendar', icon: 'calendar' },
   { name: 'journal', title: 'Journal', icon: 'book' },
   { name: 'home', title: 'Home', icon: 'home' },
+  { name: 'insights', title: 'Insights', icon: 'chart' },
 ];
 
 export const TAB_LABEL = { fontFamily: 'Montserrat_600SemiBold', fontSize: 10, lineHeight: 14 };
