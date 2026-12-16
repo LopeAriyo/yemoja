@@ -464,4 +464,33 @@ export const Insights = z.object({
 });
 export type Insights = z.infer<typeof Insights>;
 
+export const REPORT_SECTIONS = [
+  'periods',
+  'symptoms',
+  'patterns',
+  'changes',
+  'notes',
+  'transcripts',
+] as const;
+export const ReportSection = z.enum(REPORT_SECTIONS);
+export type ReportSection = z.infer<typeof ReportSection>;
+
+export const ReportInput = z.object({
+  from: IsoDate,
+  to: IsoDate,
+  sections: z.array(ReportSection).min(1),
+});
+export type ReportInput = z.infer<typeof ReportInput>;
+
+/** How far back a ready-made report goes. */
+export const REPORT_MONTHS = [6, 3, 1] as const;
+export type ReportMonths = (typeof REPORT_MONTHS)[number];
+
+export const Report = ReportInput.extend({
+  id: z.string(),
+  title: z.string(),
+  content: z.array(z.object({ title: z.string(), lines: z.array(z.string()) })),
+});
+export type Report = z.infer<typeof Report>;
+
 export const ApiError = z.object({ error: z.string() });

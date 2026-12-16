@@ -1,22 +1,24 @@
 import { z } from '@hono/zod-openapi';
-import { Persona, Quiz, Session, SessionInput } from '@yemoja/contract';
+import { Persona, Quiz, REPORT_MONTHS, type Report, Session, SessionInput } from '@yemoja/contract';
 import { count, eq } from 'drizzle-orm';
+import type { Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { cors } from 'hono/cors';
 import { HTTPException } from 'hono/http-exception';
 
-import { createRouter, done, Done, fail, route } from './api';
+import { createRouter, done, Done, type Env, fail, route } from './api';
 import { getPersona, PERSONAS, toPublicPersona } from './content/personas';
 import { createPersona, getQuiz } from './content/quiz';
 import type { Database } from './db/client';
 import * as table from './db/schema';
 import { isTimezone, localNow } from './domain/dates';
+import { buildRecentReport } from './domain/report';
 import { createLimiter } from './limits';
 import { calendar } from './routes/calendar';
 import { home } from './routes/home';
-import { insights } from './routes/insights';
+import { getReport, insights, renderReport } from './routes/insights';
 import { journal } from './routes/journal';
-import { createSession, findSession, type SessionRow } from './store';
+import { createSession, findSession, loadDossier, type SessionRow } from './store';
 
 interface AppOptions {
   db: Database;
@@ -113,7 +115,7 @@ export function createApp({
     if (!session) fail(401, 'This demo has ended. Sign in to start again.');
     if (context.req.method === 'POST') {
       // Room for any real demo, and a ceiling for a script that keeps posting.
-      for (const source of [table.entries, table.tasks, table.periods, table.markers]) {
+      for (const source of [table.entries, table.tasks, table.periods, table.markers, table.reports]) {
         const [total] = await db
           .select({ rows: count() })
           .from(source)
@@ -142,6 +144,31 @@ export function createApp({
       return done;
     },
   );
+
+  const sendPdf = async (context: Context<Env>, report: Report) =>
+    context.body(await renderReport(report), 200, {
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': 'attachment; filename="yemoja-doctor-report.pdf"',
+    });
+
+  /** The ready-made ones, worked out on the spot and not saved. */
+  sandbox.get('/reports/last/:months/pdf', async (context) => {
+    const months = REPORT_MONTHS.find((option) => String(option) === context.req.param('months'));
+    if (!months) return context.json({ error: 'Reports go back 6, 3 or 1 months.' }, 422);
+    const dossier = await loadDossier(db, context.get('session'), now());
+    return sendPdf(context, buildRecentReport(months, dossier));
+  });
+
+  sandbox.get('/reports/:id/pdf', async (context) => {
+    const session = context.get('session');
+    const report = await getReport({
+      db,
+      session,
+      id: context.req.param('id'),
+      getDossier: () => loadDossier(db, session, now()),
+    });
+    return sendPdf(context, report);
+  });
 
   for (const tab of [home, calendar, journal, insights]) sandbox.route('/', tab);
   app.route('/', sandbox);

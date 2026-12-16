@@ -6,6 +6,7 @@ import type {
   Measures,
   Moment,
   Recurrence,
+  ReportSection,
   Selection,
   TaskStatus,
   TaskType,
@@ -122,4 +123,17 @@ export const patternMutes = pgTable(
   'pattern_mutes',
   { sessionId: sessionId(), patternKey: text('pattern_key').notNull() },
   (table) => [primaryKey({ columns: [table.sessionId, table.patternKey] })],
+);
+
+export const reports = pgTable(
+  'reports',
+  {
+    id: id(),
+    sessionId: sessionId(),
+    from: date('from_date').notNull(),
+    to: date('to_date').notNull(),
+    sections: jsonb('sections').$type<ReportSection[]>().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index().on(table.sessionId)],
 );

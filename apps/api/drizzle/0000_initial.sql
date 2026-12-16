@@ -50,6 +50,15 @@ CREATE TABLE "periods" (
 	"end_date" date
 );
 --> statement-breakpoint
+CREATE TABLE "reports" (
+	"id" text PRIMARY KEY NOT NULL,
+	"session_id" text NOT NULL,
+	"from_date" date NOT NULL,
+	"to_date" date NOT NULL,
+	"sections" jsonb NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE "sessions" (
 	"id" text PRIMARY KEY NOT NULL,
 	"persona" jsonb NOT NULL,
@@ -80,9 +89,11 @@ ALTER TABLE "change_markers" ADD CONSTRAINT "change_markers_session_id_sessions_
 ALTER TABLE "pattern_mutes" ADD CONSTRAINT "pattern_mutes_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "period_days" ADD CONSTRAINT "period_days_period_id_periods_id_fk" FOREIGN KEY ("period_id") REFERENCES "public"."periods"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "periods" ADD CONSTRAINT "periods_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "reports" ADD CONSTRAINT "reports_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "tasks" ADD CONSTRAINT "tasks_session_id_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."sessions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "voice_notes" ADD CONSTRAINT "voice_notes_entry_id_entries_id_fk" FOREIGN KEY ("entry_id") REFERENCES "public"."entries"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX "entries_session_id_date_index" ON "entries" USING btree ("session_id","date");--> statement-breakpoint
 CREATE INDEX "change_markers_session_id_index" ON "change_markers" USING btree ("session_id");--> statement-breakpoint
 CREATE INDEX "periods_session_id_index" ON "periods" USING btree ("session_id");--> statement-breakpoint
+CREATE INDEX "reports_session_id_index" ON "reports" USING btree ("session_id");--> statement-breakpoint
 CREATE INDEX "tasks_session_id_index" ON "tasks" USING btree ("session_id");

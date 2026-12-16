@@ -1,4 +1,4 @@
-import type { CycleView, Insights, Month } from '@yemoja/contract';
+import type { CycleView, Insights, Month, Report } from '@yemoja/contract';
 import { describe, expect, it } from 'vitest';
 
 import { PERSONAS } from '../src/content/personas';
@@ -148,9 +148,33 @@ describe('insights', () => {
     const { symptomsFrom, cycles, statCycles } = await insights(await createClient('hannah'));
     expect(symptomsFrom).toBe(cycles[statCycles]!.startDate);
   });
+
+  it('INS-5: has a report ready for the last 6, 3 and 1 months', async () => {
+    const { call, send } = await createClient('hannah');
+    for (const months of [6, 3, 1]) {
+      const { status, response } = await send('GET', `/reports/last/${months}/pdf`);
+      expect(status).toBe(200);
+      expect(response.headers.get('content-type')).toBe('application/pdf');
+    }
+    expect((await send('GET', '/reports/last/2/pdf')).status).toBe(422);
+    expect(await call('GET', '/reports')).toEqual([]);
+  });
 });
 
 describe('insights', () => {
+  it('INS-5: exports a PDF holding only what was logged in the dates', async () => {
+    const { call, send } = await createClient('priya');
+    const report = await call<Report>('POST', '/reports', {
+      from: '2026-11-01',
+      to: TODAY,
+      sections: ['periods', 'symptoms', 'notes'],
+    });
+    expect(report.content.map(({ title }) => title)).toEqual(['Periods', 'Symptoms', 'Notes']);
+    const { status, response } = await send('GET', `/reports/${report.id}/pdf`);
+    expect(status).toBe(200);
+    expect(response.headers.get('Content-Type')).toBe('application/pdf');
+  });
+
   it('counts symptoms by phase and shows averages', async () => {
     const { call } = await createClient('priya');
     const { symptoms, stats, phases } = await call<Insights>('GET', '/insights');
