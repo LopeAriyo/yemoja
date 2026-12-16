@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Start here" />
+
+# Yemoja design system
+
+Everything Yemoja is made of, in one place. Each page reads the same files as the app, so what's here is what ships.
+
+Use the **Appearance** switch in the toolbar to see anything in light or dark mode.
+
+## How it's arranged
+
+It follows [atomic design](https://atomicdesign.bradfrost.com/), where small parts are put together to make bigger ones.
+
+- **Atoms** are the smallest parts and the tokens they're made from, such as colours, type styles, icons and buttons
+- **Molecules** are a few atoms that do one job together, such as a field with its label or a journal tile
+- **Organisms** are whole sections of a screen, such as the header, the cycle wheel and the check-in
+- **Templates** are empty screens with the navigation in place, from 320 to 1440 wide
+
+Pages are the app itself, so they aren't here. Nothing in Storybook needs the API or belongs to one person, and the words and numbers are only examples.
+
+## Building a screen
+
+- Start from a template. `TabScreen`, `ModalScreen` and `EntryScreen` already have the header, the column and the space for a footer.
+- Use a component before making a new one.
+- Use a type style, such as `type-h2`, and not a size and a weight.
+- Use a colour by its name, such as `bg-surface`. The name works in both modes.
+- Check it in light and dark, at 320 wide, and with the Accessibility tab open.
+
+## Adding to it
+
+- Colours go in `src/theme/palette.js` and type styles in `src/theme/type.js`
+- A component has its story next to it, in `src/components`
+- Something used on more than one screen belongs in `src/components/ui`. The rest sit with their feature, such as `src/components/journal`
+- Give its story the level it belongs to, such as `Molecules/Journal tile`
+- Names are the same here and in the code, so either can be searched for
