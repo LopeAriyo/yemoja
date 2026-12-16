@@ -6,11 +6,12 @@ import {
   Montserrat_800ExtraBold,
   useFonts,
 } from '@expo-google-fonts/montserrat';
-import { Stack } from 'expo-router';
+import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { MessageScreen } from '@/components/ui/MessageScreen';
 import { SessionProvider, useSession } from '@/lib/session';
 import { ThemeProvider, useColours } from '@/theme/ThemeProvider';
 
@@ -38,10 +39,31 @@ function Navigator() {
       <Stack.Screen name="index" options={{ title: 'Yemoja' }} />
       <Stack.Screen name="sign-in" options={{ title: 'Sign in' }} />
       <Stack.Screen name="sign-up" options={{ title: 'Sign up' }} />
+      <Stack.Screen name="+not-found" options={{ title: 'Not found' }} />
       <Stack.Protected guard={session !== null}>
         <Stack.Screen name="(app)" />
       </Stack.Protected>
     </Stack>
+  );
+}
+
+/** Expo Router shows this in place of the app when a screen throws. */
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  useEffect(() => {
+    console.error('A screen could not be shown', error);
+    // A crash on opening would otherwise sit behind the splash screen.
+    SplashScreen.hide();
+  }, [error]);
+
+  return (
+    <ThemeProvider>
+      <MessageScreen
+        title="Something went wrong"
+        body="That’s on me, not you. Anything you saved is still there."
+        action="Try again"
+        onPress={() => void retry()}
+      />
+    </ThemeProvider>
   );
 }
 
