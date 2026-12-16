@@ -8,6 +8,21 @@ import { z } from 'zod';
 /** A calendar day as `yyyy-MM-dd`. No time, so a timezone can never move it. */
 export const IsoDate = z.iso.date();
 
+const Note = z.string().trim().max(1000);
+
+const Title = z.string().trim().min(1).max(120);
+
+// Personas and sessions
+
+export const Persona = z.object({
+  id: z.string(),
+  name: z.string(),
+  age: z.number(),
+  focus: z.string(),
+  story: z.string(),
+});
+export type Persona = z.infer<typeof Persona>;
+
 // Cycle
 
 export const Prediction = z.object({
@@ -67,7 +82,66 @@ export type PeriodInput = z.infer<typeof PeriodInput>;
 export const Period = PeriodInput.extend({ id: z.string() });
 export type Period = z.infer<typeof Period>;
 
+export const TASK_TYPES = [
+  'cervical_screening',
+  'breast_check',
+  'sexual_health',
+  'contraception',
+  'medication',
+  'refill',
+  'blood_test',
+  'vaccination',
+  'gp_visit',
+  'gynaecology_visit',
+  'chase_results',
+  'appointment_prep',
+  'self_care',
+] as const;
+export const TaskType = z.enum(TASK_TYPES);
+export type TaskType = z.infer<typeof TaskType>;
+
+export const TASK_STATUSES = ['to_do', 'booked', 'done'] as const;
+export const TaskStatus = z.enum(TASK_STATUSES);
+export type TaskStatus = z.infer<typeof TaskStatus>;
+
+export const RECURRENCES = ['none', 'daily', 'weekly', 'monthly', 'yearly'] as const;
+export const Recurrence = z.enum(RECURRENCES);
+export type Recurrence = z.infer<typeof Recurrence>;
+
+export const TaskInput = z.object({
+  type: TaskType,
+  title: Title,
+  dueDate: IsoDate,
+  recurrence: Recurrence,
+  status: TaskStatus,
+  notes: z.string().trim().max(2000),
+});
+export type TaskInput = z.infer<typeof TaskInput>;
+
+export const MarkerInput = z.object({
+  date: IsoDate,
+  kind: z.enum(['medication', 'contraception']),
+  action: z.enum(['start', 'stop']),
+  name: Title,
+});
+export type MarkerInput = z.infer<typeof MarkerInput>;
+
 // Journal
+
+export const Option = z.object({
+  id: z.string(),
+  label: z.string(),
+  details: z.array(
+    z.object({
+      id: z.string(),
+      label: z.string(),
+      choices: z.array(z.object({ id: z.string(), label: z.string() })),
+    }),
+  ),
+  /** Cannot be picked beside anything else in its group, such as pain free. */
+  isExclusive: z.boolean(),
+});
+export type Option = z.infer<typeof Option>;
 
 /** Something recorded as a number. */
 export const Measure = z.object({
@@ -81,5 +155,38 @@ export const Measure = z.object({
   start: z.number(),
 });
 export type Measure = z.infer<typeof Measure>;
+
+export const OptionGroup = z.object({
+  id: z.string(),
+  label: z.string(),
+  pick: z.enum(['one', 'many']),
+  options: z.array(Option),
+  measure: Measure.nullable(),
+});
+export type OptionGroup = z.infer<typeof OptionGroup>;
+
+export const Selection = z.object({
+  option: z.string().max(40),
+  details: z.record(z.string().max(40), z.string().max(40)),
+});
+export type Selection = z.infer<typeof Selection>;
+
+/** The two entries with a time of day of their own. */
+export const Moment = z.enum(['morning', 'evening']);
+export type Moment = z.infer<typeof Moment>;
+
+export const Measures = z.record(z.string().max(40), z.number());
+export type Measures = z.infer<typeof Measures>;
+
+export const EntryInput = z.object({
+  date: IsoDate,
+  journalId: z.string().max(40),
+  selections: z.array(Selection).max(120),
+  measures: Measures.default({}),
+  moment: Moment.nullable().default(null),
+  note: Note,
+  voice: z.object({ transcript: Note.min(1), scriptId: z.string().max(40).nullable() }).nullable(),
+});
+export type EntryInput = z.infer<typeof EntryInput>;
 
 export const ApiError = z.object({ error: z.string() });
