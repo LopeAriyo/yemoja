@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
 import { FlowTracker } from '@/components/calendar/FlowTracker';
+import { TaskRow } from '@/components/calendar/TaskRow';
 import { Card } from '@/components/ui/Card';
 import { Drawer } from '@/components/ui/Drawer';
 import { Glyph } from '@/components/ui/Glyph';
@@ -31,6 +32,16 @@ function Add({ date, isFuture }: { date: string; isFuture: boolean }) {
   const router = useRouter();
   const choices: { label: string; glyph: GlyphName; isPastOnly?: boolean; open: () => void }[] = [
     {
+      label: 'Appointment',
+      glyph: 'clinic',
+      open: () => router.push({ pathname: '/task', params: { date, type: 'gp_visit' } }),
+    },
+    {
+      label: 'Medication reminder',
+      glyph: 'medication',
+      open: () => router.push({ pathname: '/task', params: { date, type: 'medication' } }),
+    },
+    {
       label: 'Medication change',
       glyph: 'change',
       isPastOnly: true,
@@ -57,6 +68,7 @@ function DayContent({ date, data }: { date: string; data: Month }) {
   const isFuture = date > toIsoDate(new Date());
   const day = data.days.find((item) => item.date === date);
   const period = data.periods.find(({ days }) => days.some((item) => item.date === date));
+  const tasks = data.tasks.filter(({ dueDate }) => dueDate === date);
   const markers = data.markers.filter((marker) => marker.date === date);
 
   return (
@@ -86,6 +98,13 @@ function DayContent({ date, data }: { date: string; data: Month }) {
               onPress={() => router.push({ pathname: '/marker', params: { id: marker.id } })}>
               <Text className="type-body-strong text-ink">{describeMarker(marker)}</Text>
             </Card>
+          ))}
+        </Group>
+      )}
+      {tasks.length > 0 && (
+        <Group title="Appointments and reminders">
+          {tasks.map((task) => (
+            <TaskRow key={task.id} task={task} />
           ))}
         </Group>
       )}

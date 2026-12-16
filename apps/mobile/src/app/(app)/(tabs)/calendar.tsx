@@ -1,3 +1,4 @@
+import type { DayLog, Task } from '@yemoja/contract';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
@@ -5,16 +6,24 @@ import { FlatList, Text, View } from 'react-native';
 import { DayLogCard } from '@/components/calendar/DayLogCard';
 import { Legend } from '@/components/calendar/Legend';
 import { MonthCalendar, type CalendarMode } from '@/components/calendar/MonthCalendar';
+import { TaskRow } from '@/components/calendar/TaskRow';
 import { TabScreen } from '@/components/ui/Screen';
 import { SearchField } from '@/components/ui/SearchField';
 import { Segments } from '@/components/ui/Segments';
 import { Loaded } from '@/components/ui/Status';
 import { toIsoDate } from '@/lib/format';
-import { useCalendar, useHistory } from '@/lib/queries';
+import { useCalendar, useHistory, useUpcoming } from '@/lib/queries';
+
+type ListId = 'past' | 'upcoming';
+type Row = { kind: 'past'; log: DayLog } | { kind: 'upcoming'; task: Task };
 
 const MODES: { id: CalendarMode; label: string }[] = [
   { id: 'period', label: 'Period' },
   { id: 'mood', label: 'Mood' },
+];
+const LISTS: { id: ListId; label: string }[] = [
+  { id: 'past', label: 'Past entries' },
+  { id: 'upcoming', label: 'Upcoming' },
 ];
 
 function Months() {
@@ -58,7 +67,16 @@ function Months() {
 
 export default function CalendarScreen() {
   const [search, setSearch] = useState('');
+  const [list, setList] = useState<ListId>('past');
   const history = useHistory(search);
+  const upcoming = useUpcoming(search);
+  const query = list === 'past' ? history : upcoming;
+
+  const rows: Row[] =
+    list === 'past'
+      ? (history.data ?? []).map((log) => ({ kind: 'past', log }))
+      : (upcoming.data ?? []).map((task) => ({ kind: 'upcoming', task }));
+  const nothing = list === 'past' ? 'Nothing logged yet.' : 'Nothing coming up.';
 
   return (
     <TabScreen title="Calendar" isFixed>
@@ -67,22 +85,29 @@ export default function CalendarScreen() {
         className="flex-1"
         contentContainerStyle={{ gap: 12, paddingHorizontal: 20, paddingVertical: 20 }}
         keyboardShouldPersistTaps="handled"
-        data={history.data ?? []}
-        keyExtractor={({ date }) => date}
-        renderItem={({ item }) => <DayLogCard log={item} />}
+        data={rows}
+        keyExtractor={(row) => (row.kind === 'past' ? row.log.date : row.task.id)}
+        renderItem={({ item }) =>
+          item.kind === 'past' ? <DayLogCard log={item.log} /> : <TaskRow task={item.task} />
+        }
         ListHeaderComponent={
           <View className="gap-8 pb-2">
             <Months />
             <View className="gap-3">
-              <SearchField label="Search past entries" value={search} onChangeText={setSearch} />
+              <SearchField
+                label={list === 'past' ? 'Search past entries' : 'Search what’s coming up'}
+                value={search}
+                onChangeText={setSearch}
+              />
+              <Segments label="Show in the list" options={LISTS} selected={list} onSelect={setList} />
             </View>
           </View>
         }
         ListEmptyComponent={
-          <Loaded query={history}>
+          <Loaded<unknown> query={query}>
             {() => (
               <Text className="type-body py-8 text-center text-ink">
-                {search.trim() ? 'Nothing matches that.' : 'Nothing logged yet.'}
+                {search.trim() ? 'Nothing matches that.' : nothing}
               </Text>
             )}
           </Loaded>

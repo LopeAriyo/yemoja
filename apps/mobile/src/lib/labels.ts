@@ -1,4 +1,4 @@
-import type { Collection, Flow, MarkerInput } from '@yemoja/contract';
+import type { Collection, Flow, MarkerInput, Recurrence, TaskStatus, TaskType } from '@yemoja/contract';
 
 export const FLOW_LABELS: Record<Flow, string> = {
   light: 'Light',
@@ -20,6 +20,32 @@ export const COLLECTION_LABELS: Record<Collection, string> = {
   cup: 'Menstrual cup',
   period_underwear: 'Period underwear',
   disc: 'Disc',
+};
+
+export const TASK_LABELS: Record<TaskType, string> = {
+  cervical_screening: 'Smear test',
+  breast_check: 'Breast check',
+  sexual_health: 'Sexual health',
+  contraception: 'Contraception',
+  medication: 'Medication reminder',
+  refill: 'Refill',
+  blood_test: 'Blood test',
+  vaccination: 'Vaccination',
+  gp_visit: 'GP visit',
+  gynaecology_visit: 'Gynaecology visit',
+  chase_results: 'Chase results',
+  appointment_prep: 'Appointment prep',
+  self_care: 'Self-care',
+};
+
+export const STATUS_LABELS: Record<TaskStatus, string> = { to_do: 'To do', booked: 'Booked', done: 'Done' };
+
+export const RECURRENCE_LABELS: Record<Recurrence, string> = {
+  none: 'Just once',
+  daily: 'Every day',
+  weekly: 'Every week',
+  monthly: 'Every month',
+  yearly: 'Every year',
 };
 
 export const describeMarker = ({ action, name }: Pick<MarkerInput, 'action' | 'name'>) =>

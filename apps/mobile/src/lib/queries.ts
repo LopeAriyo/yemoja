@@ -1,5 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { DayLog, Month, Persona, Quiz } from '@yemoja/contract';
+import type { DayLog, Month, Persona, Quiz, Task } from '@yemoja/contract';
 
 import { request, type Method } from './api';
 import { loadOwnAccounts } from './accounts';
@@ -18,6 +18,9 @@ export const useCalendar = () => useQuery(get<Month>('/calendar'));
 const search = (text: string) => (text.trim() ? `?search=${encodeURIComponent(text.trim())}` : '');
 export const useHistory = (text: string) =>
   useQuery({ ...get<DayLog[]>(`/history${search(text)}`), placeholderData: keepPreviousData });
+export const useUpcoming = (text: string) =>
+  useQuery({ ...get<Task[]>(`/upcoming${search(text)}`), placeholderData: keepPreviousData });
+export const useTask = (id?: string) => useQuery({ ...get<Task>(`/tasks/${id}`), enabled: !!id });
 
 interface SendInput {
   method: Exclude<Method, 'GET'>;
