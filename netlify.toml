@@ -1,0 +1,19 @@
+# The web app and its API on one site. The phone app still talks to a local API in development.
+[build]
+  command = "pnpm --filter @yemoja/mobile exec expo export --platform web --output-dir dist"
+  publish = "apps/mobile/dist"
+
+[build.environment]
+  EXPO_PUBLIC_API_URL = "/api"
+
+[functions]
+  directory = "apps/api/functions"
+  node_bundler = "esbuild"
+  # PDFKit reads its font files from its own folder, which bundling would lose.
+  external_node_modules = ["pdfkit"]
+
+# Every other address is a screen in the app.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
