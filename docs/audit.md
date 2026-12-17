@@ -4,7 +4,7 @@ Checked on 15 December 2026.
 
 **Before** is the rebuild as it stood when the brief arrived: a welcome screen, the cycle wheel and a form for one day, with one sample person. **Now** is the build in this branch. "Partial" names what is missing.
 
-Rule tests are in `apps/api/test`, each named after its criterion. "Browser" means a scripted run through the web build in Chrome. That script is not in the repo yet, see [T-08](tickets/README.md#t-08). Nothing has been tested on a real phone yet, see [T-01](tickets/README.md#t-01).
+Rule tests are in `apps/api/test`, each named after its criterion. "Browser" means a scripted run through the web build in Chrome. Browser tests for the main journeys are now in `apps/mobile/e2e` and run on every pull request. Phone flows are still to come, see [T-08](tickets/README.md#t-08). Nothing has been tested on a real phone yet, see [T-01](tickets/README.md#t-01).
 
 | Criterion                                   | Before                        | Now                                                                                                               | Checked by                                  | Ticket                                                         |
 | ------------------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------- |
