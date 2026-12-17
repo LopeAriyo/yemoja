@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+apps/api/drizzle/
+dist/
+dist-e2e/
+storybook-static/
+playwright-report/
+test-results/
+.expo/

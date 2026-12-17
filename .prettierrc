@@ -1,0 +1,6 @@
+{
+  "singleQuote": true,
+  "bracketSameLine": true,
+  "printWidth": 110,
+  "plugins": ["prettier-plugin-tailwindcss"]
+}

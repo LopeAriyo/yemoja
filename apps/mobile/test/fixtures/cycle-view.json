@@ -1,0 +1,590 @@
+{
+  "from": "2026-11-07",
+  "to": "2026-12-05",
+  "today": null,
+  "headline": "Mostly bright",
+  "comparison": "Much the same as the cycle before",
+  "bands": [
+    {
+      "phase": "Menstrual",
+      "from": 1,
+      "to": 5,
+      "summary": "Oestrogen and progesterone are usually low here, and the lining of your womb leaves as your period."
+    },
+    {
+      "phase": "Follicular",
+      "from": 6,
+      "to": 13,
+      "summary": "FSH helps an egg get ready. Oestrogen usually rises and the lining of your womb thickens."
+    },
+    {
+      "phase": "Ovulation",
+      "from": 14,
+      "to": 16,
+      "summary": "A surge of LH tells an ovary to release an egg."
+    },
+    {
+      "phase": "Luteal",
+      "from": 17,
+      "to": 29,
+      "summary": "Progesterone usually rises to get your womb ready. If you’re not pregnant it drops, and your next period starts."
+    }
+  ],
+  "hormones": [
+    {
+      "id": "oestrogen",
+      "label": "Oestrogen",
+      "points": [
+        {
+          "day": 1,
+          "level": 0.1
+        },
+        {
+          "day": 6.6000000000000005,
+          "level": 0.18
+        },
+        {
+          "day": 10.1,
+          "level": 0.42
+        },
+        {
+          "day": 13.6,
+          "level": 0.88
+        },
+        {
+          "day": 16.4,
+          "level": 0.4
+        },
+        {
+          "day": 18.5,
+          "level": 0.36
+        },
+        {
+          "day": 22,
+          "level": 0.56
+        },
+        {
+          "day": 25.5,
+          "level": 0.42
+        },
+        {
+          "day": 29,
+          "level": 0.1
+        }
+      ]
+    },
+    {
+      "id": "progesterone",
+      "label": "Progesterone",
+      "points": [
+        {
+          "day": 1,
+          "level": 0.04
+        },
+        {
+          "day": 13.6,
+          "level": 0.05
+        },
+        {
+          "day": 15.7,
+          "level": 0.14
+        },
+        {
+          "day": 18.92,
+          "level": 0.6
+        },
+        {
+          "day": 22,
+          "level": 0.82
+        },
+        {
+          "day": 25.08,
+          "level": 0.62
+        },
+        {
+          "day": 29,
+          "level": 0.05
+        }
+      ]
+    },
+    {
+      "id": "lh",
+      "label": "LH",
+      "points": [
+        {
+          "day": 1,
+          "level": 0.14
+        },
+        {
+          "day": 9.4,
+          "level": 0.16
+        },
+        {
+          "day": 12.200000000000001,
+          "level": 0.28
+        },
+        {
+          "day": 14.16,
+          "level": 1
+        },
+        {
+          "day": 16.4,
+          "level": 0.26
+        },
+        {
+          "day": 19.2,
+          "level": 0.13
+        },
+        {
+          "day": 29,
+          "level": 0.12
+        }
+      ]
+    },
+    {
+      "id": "fsh",
+      "label": "FSH",
+      "points": [
+        {
+          "day": 1,
+          "level": 0.26
+        },
+        {
+          "day": 4.5,
+          "level": 0.33
+        },
+        {
+          "day": 9.4,
+          "level": 0.22
+        },
+        {
+          "day": 12.200000000000001,
+          "level": 0.2
+        },
+        {
+          "day": 14.16,
+          "level": 0.48
+        },
+        {
+          "day": 16.68,
+          "level": 0.2
+        },
+        {
+          "day": 22,
+          "level": 0.09
+        },
+        {
+          "day": 29,
+          "level": 0.24
+        }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-11-07",
+      "mood": "mood_excited",
+      "score": 5,
+      "flow": "medium",
+      "energy": "energy_low",
+      "logged": ["Low energy", "Distracted"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-08",
+      "mood": "mood_excited",
+      "score": 5,
+      "flow": "heavy",
+      "energy": "energy_steady",
+      "logged": ["Cramps", "Steady energy", "Swimming", "Productive"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-09",
+      "mood": null,
+      "score": null,
+      "flow": "medium",
+      "energy": null,
+      "logged": [],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-10",
+      "mood": null,
+      "score": null,
+      "flow": "medium",
+      "energy": null,
+      "logged": [],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-11",
+      "mood": null,
+      "score": null,
+      "flow": "light",
+      "energy": null,
+      "logged": ["Cramps"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-12",
+      "mood": null,
+      "score": null,
+      "flow": null,
+      "energy": null,
+      "logged": [],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-13",
+      "mood": "mood_good",
+      "score": 4,
+      "flow": null,
+      "energy": "energy_steady",
+      "logged": ["Steady energy"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-14",
+      "mood": null,
+      "score": null,
+      "flow": null,
+      "energy": null,
+      "logged": [],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-15",
+      "mood": "mood_okay",
+      "score": 3,
+      "flow": null,
+      "energy": "energy_steady",
+      "logged": ["Steady energy", "Focused"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-16",
+      "mood": "mood_grateful",
+      "score": 5,
+      "flow": null,
+      "energy": "energy_high",
+      "logged": ["High energy", "Yoga"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-17",
+      "mood": "mood_indifferent",
+      "score": 3,
+      "flow": null,
+      "energy": "energy_steady",
+      "logged": ["Steady energy", "Restless sleep", "Yoga", "Caffeine"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-18",
+      "mood": "mood_excited",
+      "score": 5,
+      "flow": null,
+      "energy": "energy_low",
+      "logged": ["Low energy", "Vivid dreams", "Walking"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-19",
+      "mood": null,
+      "score": null,
+      "flow": null,
+      "energy": null,
+      "logged": [],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-20",
+      "mood": null,
+      "score": null,
+      "flow": null,
+      "energy": null,
+      "logged": [],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-21",
+      "mood": "mood_good",
+      "score": 4,
+      "flow": null,
+      "energy": "energy_steady",
+      "logged": ["Steady energy", "Vivid dreams"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-22",
+      "mood": "mood_indifferent",
+      "score": 3,
+      "flow": null,
+      "energy": "energy_high",
+      "logged": ["High energy", "Focused"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-23",
+      "mood": "mood_grateful",
+      "score": 5,
+      "flow": null,
+      "energy": "energy_high",
+      "logged": ["High energy", "Woke up refreshed", "Calm"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-24",
+      "mood": "mood_good",
+      "score": 4,
+      "flow": null,
+      "energy": "energy_steady",
+      "logged": ["Steady energy", "Woke up refreshed", "Walking", "Focused"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-25",
+      "mood": "mood_good",
+      "score": 4,
+      "flow": null,
+      "energy": "energy_high",
+      "logged": ["High energy", "Yoga"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-26",
+      "mood": "mood_good",
+      "score": 4,
+      "flow": null,
+      "energy": "energy_low",
+      "logged": ["Low energy", "Walking"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-27",
+      "mood": null,
+      "score": null,
+      "flow": null,
+      "energy": null,
+      "logged": [],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-28",
+      "mood": "mood_good",
+      "score": 4,
+      "flow": null,
+      "energy": "energy_steady",
+      "logged": ["Steady energy", "Vivid dreams", "Running", "Regular meals"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-29",
+      "mood": null,
+      "score": null,
+      "flow": null,
+      "energy": null,
+      "logged": [],
+      "isFuture": false
+    },
+    {
+      "date": "2026-11-30",
+      "mood": null,
+      "score": null,
+      "flow": null,
+      "energy": null,
+      "logged": [],
+      "isFuture": false
+    },
+    {
+      "date": "2026-12-01",
+      "mood": "mood_good",
+      "score": 4,
+      "flow": null,
+      "energy": null,
+      "logged": ["Drank water", "Walking"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-12-02",
+      "mood": "mood_great",
+      "score": 5,
+      "flow": null,
+      "energy": "energy_low",
+      "logged": ["Salty cravings", "Low energy", "Woke up refreshed", "Swimming"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-12-03",
+      "mood": "mood_irritable",
+      "score": 2,
+      "flow": null,
+      "energy": null,
+      "logged": [],
+      "isFuture": false
+    },
+    {
+      "date": "2026-12-04",
+      "mood": "mood_good",
+      "score": 4,
+      "flow": null,
+      "energy": "energy_low",
+      "logged": ["Low energy"],
+      "isFuture": false
+    },
+    {
+      "date": "2026-12-05",
+      "mood": "mood_irritable",
+      "score": 2,
+      "flow": null,
+      "energy": "energy_high",
+      "logged": ["Salty cravings", "High energy", "Drank water", "Focused"],
+      "isFuture": false
+    }
+  ],
+  "mostLogged": [
+    {
+      "id": "energy_steady",
+      "label": "Steady energy",
+      "days": 7
+    },
+    {
+      "id": "energy_high",
+      "label": "High energy",
+      "days": 5
+    },
+    {
+      "id": "energy_low",
+      "label": "Low energy",
+      "days": 5
+    }
+  ],
+  "trends": [
+    {
+      "id": "sleep_hours",
+      "unit": "hours",
+      "label": "Sleep",
+      "summary": "7.1 hours on average",
+      "days": [
+        {
+          "date": "2026-11-07",
+          "value": 7.5
+        },
+        {
+          "date": "2026-11-08",
+          "value": 7.5
+        },
+        {
+          "date": "2026-11-09",
+          "value": null
+        },
+        {
+          "date": "2026-11-10",
+          "value": null
+        },
+        {
+          "date": "2026-11-11",
+          "value": null
+        },
+        {
+          "date": "2026-11-12",
+          "value": null
+        },
+        {
+          "date": "2026-11-13",
+          "value": 8
+        },
+        {
+          "date": "2026-11-14",
+          "value": null
+        },
+        {
+          "date": "2026-11-15",
+          "value": 8
+        },
+        {
+          "date": "2026-11-16",
+          "value": 7.5
+        },
+        {
+          "date": "2026-11-17",
+          "value": 7
+        },
+        {
+          "date": "2026-11-18",
+          "value": 6
+        },
+        {
+          "date": "2026-11-19",
+          "value": null
+        },
+        {
+          "date": "2026-11-20",
+          "value": null
+        },
+        {
+          "date": "2026-11-21",
+          "value": 8.5
+        },
+        {
+          "date": "2026-11-22",
+          "value": 7.5
+        },
+        {
+          "date": "2026-11-23",
+          "value": 6
+        },
+        {
+          "date": "2026-11-24",
+          "value": 7
+        },
+        {
+          "date": "2026-11-25",
+          "value": 6
+        },
+        {
+          "date": "2026-11-26",
+          "value": 7
+        },
+        {
+          "date": "2026-11-27",
+          "value": null
+        },
+        {
+          "date": "2026-11-28",
+          "value": 6.5
+        },
+        {
+          "date": "2026-11-29",
+          "value": null
+        },
+        {
+          "date": "2026-11-30",
+          "value": null
+        },
+        {
+          "date": "2026-12-01",
+          "value": null
+        },
+        {
+          "date": "2026-12-02",
+          "value": 7.5
+        },
+        {
+          "date": "2026-12-03",
+          "value": null
+        },
+        {
+          "date": "2026-12-04",
+          "value": 6
+        },
+        {
+          "date": "2026-12-05",
+          "value": 6.5
+        }
+      ]
+    }
+  ],
+  "hasEarlier": true
+}

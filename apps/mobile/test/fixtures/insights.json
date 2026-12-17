@@ -1,0 +1,42 @@
+{
+  "stats": [
+    {
+      "id": "cycle",
+      "label": "Average cycle length",
+      "days": 28,
+      "note": "6 of your last 6 were 21 to 35 days",
+      "isTypical": true
+    },
+    {
+      "id": "variation",
+      "label": "Cycle variation",
+      "days": 2,
+      "note": "Your shortest was 27 days and your longest 29. Up to 9 days apart is typical at your age",
+      "isTypical": true
+    },
+    {
+      "id": "period",
+      "label": "Average period length",
+      "days": 5,
+      "note": "6 of your last 6 were 2 to 7 days",
+      "isTypical": true
+    }
+  ],
+  "statCycles": 6,
+  "connections": [
+    {
+      "id": "mood_before",
+      "title": "Harder moods before your period",
+      "evidence": "You logged one in the 5 days before 4 of your last 5 periods, most often irritable.",
+      "explanation": "Feeling low, anxious or irritable before a period can be a sign of PMS. If it’s bad enough to get in the way of work, friends or relationships, it could be a sign of PMDD, and a GP can help.",
+      "source": {
+        "label": "Read about PMS on the NHS website",
+        "url": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/"
+      },
+      "example": {
+        "back": 1,
+        "day": 27
+      }
+    }
+  ]
+}
