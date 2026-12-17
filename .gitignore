@@ -55,3 +55,6 @@ storybook-static/
 
 # private notes
 corrections.md
+
+# Local Netlify folder
+.netlify

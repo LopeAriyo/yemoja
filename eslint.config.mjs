@@ -3,7 +3,7 @@ import tseslint from 'typescript-eslint';
 
 /** For the API and the shared schemas. The app has Expo's rules in its own config. */
 export default tseslint.config(
-  { ignores: ['**/node_modules/**', '**/.data/**', 'apps/mobile/**'] },
+  { ignores: ['**/node_modules/**', '**/.data/**', '**/dist/**', 'apps/mobile/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

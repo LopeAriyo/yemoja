@@ -1,0 +1,20 @@
+# The web app and its API on one site. The phone app still talks to a local API in development.
+[build]
+  command = "pnpm --filter @yemoja/api build:function && pnpm --filter @yemoja/mobile exec expo export --platform web --output-dir dist"
+  publish = "apps/mobile/dist"
+
+[build.environment]
+  EXPO_PUBLIC_API_URL = "/api"
+
+# Netlify would not compile the shared TypeScript schemas, so the API is bundled into one file first.
+[functions]
+  directory = "apps/api/dist/functions"
+  # PDFKit reads its colour profile from its own folder, which bundling would lose.
+  external_node_modules = ["pdfkit"]
+  included_files = ["node_modules/pdfkit/js/data/**"]
+
+# Every other address is a screen in the app.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

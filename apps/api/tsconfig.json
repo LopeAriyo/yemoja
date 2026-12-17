@@ -11,5 +11,5 @@
     "noEmit": true,
     "resolveJsonModule": true
   },
-  "include": ["src", "test", "drizzle.config.ts"]
+  "include": ["src", "test", "functions", "drizzle.config.ts"]
 }
