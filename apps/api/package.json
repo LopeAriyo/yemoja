@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
+    "build:function": "esbuild functions/api.ts --bundle --platform=node --format=esm --target=node22 --external:pdfkit --external:pg-native --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\" --outfile=dist/functions/api.mjs",
     "db:generate": "drizzle-kit generate",
     "openapi": "tsx src/openapi.ts",
     "check-types": "tsc --noEmit",
@@ -30,6 +31,7 @@
     "@types/pdfkit": "^0.17.7",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
     "tsx": "^4.23.16",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
