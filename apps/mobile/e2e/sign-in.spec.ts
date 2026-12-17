@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { onTop, openTab, signInAs } from './app';
 
 test('signs up, reads the notice, explores, and signs back in', async ({ page }) => {
-  const { button, checkbox, radio } = onTop(page);
+  const { button, checkbox, radio, text } = onTop(page);
   await page.goto('/');
   await button('Sign Up').click();
   await page.getByLabel('Your name').fill('Ada');
@@ -20,7 +20,7 @@ test('signs up, reads the notice, explores, and signs back in', async ({ page })
   await openTab(page, 'Journal');
   await expect(page.getByText('What would you like to keep track of?')).toBeVisible();
   await openTab(page, 'Insights');
-  await expect(page.getByText('Feeling sad before your period')).toBeVisible();
+  await expect(text('Feeling sad before your period')).toBeVisible();
 
   await button('Account').click();
   await button('Sign Out').click();

@@ -1,4 +1,4 @@
-import { type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 /** Earlier screens stay mounted behind the current one, marked inert, so only what is on top counts. */
 const isOnTop = (found: Locator) =>
@@ -9,9 +9,15 @@ export const onTop = (page: Page) => ({
   radio: (name: string) => isOnTop(page.getByRole('radio', { name, exact: true })),
   checkbox: (name: string | RegExp) => isOnTop(page.getByRole('checkbox', { name, exact: true })),
   textbox: (name: string | RegExp) => isOnTop(page.getByRole('textbox', { name })),
+  text: (text: string) => isOnTop(page.getByText(text)),
 });
 
-export const openTab = (page: Page, name: string) => page.getByRole('tab', { name }).click();
+/** Waits for the swap to finish, as a button found on the screen that is leaving can never be tapped. */
+export async function openTab(page: Page, name: string) {
+  await page.getByRole('tab', { name }).click();
+  const titles = page.getByRole('heading', { level: 1 }).and(page.locator(':not([inert] *)'));
+  await expect(titles.filter({ visible: true })).toHaveText([name]);
+}
 
 export async function signInAs(page: Page, name: string) {
   await page.goto('/');
