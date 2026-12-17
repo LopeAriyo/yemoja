@@ -1,6 +1,6 @@
 # The web app and its API on one site. The phone app still talks to a local API in development.
 [build]
-  command = "pnpm --filter @yemoja/api build:function && pnpm --filter @yemoja/mobile exec expo export --platform web --output-dir dist"
+  command = "pnpm --filter @yemoja/api build:function && pnpm --filter @yemoja/mobile exec expo export --platform web --output-dir dist && pnpm --filter @yemoja/mobile build-storybook --output-dir dist/storybook"
   publish = "apps/mobile/dist"
 
 [build.environment]
@@ -12,6 +12,12 @@
   # PDFKit reads its colour profile from its own folder, which bundling would lose.
   external_node_modules = ["pdfkit"]
   included_files = ["node_modules/pdfkit/js/data/**"]
+
+# The design system, built into the same site.
+[[redirects]]
+  from = "/storybook"
+  to = "/storybook/"
+  status = 301
 
 # Every other address is a screen in the app.
 [[redirects]]

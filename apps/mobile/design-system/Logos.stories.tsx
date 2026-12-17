@@ -50,7 +50,8 @@ function AllLogosSheet() {
           </Specimen>
           <Specimen name="app icon">
             <Image
-              source={{ uri: '/images/icon.png' }}
+              // Relative, so it still loads when Storybook is served from /storybook.
+              source={{ uri: './images/icon.png' }}
               accessibilityLabel="Yemoja app icon"
               style={{ width: 112, height: 112, borderRadius: 25 }}
             />
