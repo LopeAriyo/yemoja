@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="393" height="852" viewBox="0 0 393 852" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="title">Insights wireframe</title>
+<desc id="desc">The Insights tab with three averages, each with a typical range, then the flow of each period.</desc>
+<clipPath id="frame"><rect width="393" height="852"/></clipPath>
+<rect width="393" height="852" fill="#ffffff"/>
+<g clip-path="url(#frame)">
+<rect x="0" y="0" width="393" height="64" rx="0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.25"/>
+<text x="196.5" y="38" font-size="17px" font-weight="700" text-anchor="middle" letter-spacing="2" fill="#262626">INSIGHTS</text>
+<circle cx="324" cy="32" r="10" fill="#ffffff" stroke="#6b6b6b" stroke-width="1.25"/>
+<circle cx="324" cy="32" r="3.5" fill="#ffffff" stroke="#6b6b6b" stroke-width="1.25"/>
+<circle cx="364" cy="27" r="5" fill="#ffffff" stroke="#6b6b6b" stroke-width="1.25"/>
+<path d="M354 43a10 9 0 0 1 20 0Z" fill="#ffffff" stroke="#6b6b6b" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="64" width="393" height="28" rx="0" fill="#d4d4d4" stroke="#d4d4d4" stroke-width="1.25"/>
+<text x="196.5" y="82.5" font-size="12px" font-weight="700" text-anchor="middle" fill="#262626">This is a demo and not medical advice.</text>
+<text x="20" y="142" font-size="19px" font-weight="700" fill="#262626">Your averages</text>
+<rect x="20" y="160" width="353" height="364" rx="20" fill="#ffffff" stroke="#6b6b6b" stroke-width="1.25"/>
+<text x="40" y="193" font-size="14px" fill="#262626">Averages from your last 6 cycles.</text>
+<circle cx="70" cy="250" r="28" fill="#ffffff" stroke="#d4d4d4" stroke-width="8"/>
+<text x="118" y="230" font-size="14.5px" font-weight="700" fill="#262626">Average cycle length</text>
+<text x="118" y="259" font-size="23px" font-weight="700" fill="#262626">29 days</text>
+<rect x="216" y="240" width="78" height="24" rx="12" fill="#f2f2f2" stroke="#262626" stroke-width="1.25"/>
+<text x="255" y="256.5" font-size="12.5px" font-weight="700" text-anchor="middle" fill="#262626">Typical</text>
+<text x="118" y="279" font-size="13px" fill="#262626">6 of your last 6 were 21 to 35 days</text>
+<circle cx="70" cy="344" r="28" fill="#ffffff" stroke="#d4d4d4" stroke-width="8"/>
+<text x="118" y="324" font-size="14.5px" font-weight="700" fill="#262626">Cycle variation</text>
+<text x="118" y="353" font-size="23px" font-weight="700" fill="#262626">2 days</text>
+<rect x="216" y="334" width="78" height="24" rx="12" fill="#f2f2f2" stroke="#262626" stroke-width="1.25"/>
+<text x="255" y="350.5" font-size="12.5px" font-weight="700" text-anchor="middle" fill="#262626">Typical</text>
+<text x="118" y="373" font-size="13px" fill="#262626">Your shortest was 28 days and your</text>
+<text x="118" y="389" font-size="13px" fill="#262626">longest 30. Up to 7 days apart is</text>
+<text x="118" y="405" font-size="13px" fill="#262626">typical at your age</text>
+<circle cx="70" cy="466" r="28" fill="#ffffff" stroke="#d4d4d4" stroke-width="8"/>
+<text x="118" y="446" font-size="14.5px" font-weight="700" fill="#262626">Average period length</text>
+<text x="118" y="475" font-size="23px" font-weight="700" fill="#262626">5 days</text>
+<rect x="216" y="456" width="78" height="24" rx="12" fill="#f2f2f2" stroke="#262626" stroke-width="1.25"/>
+<text x="255" y="472.5" font-size="12.5px" font-weight="700" text-anchor="middle" fill="#262626">Typical</text>
+<text x="118" y="495" font-size="13px" fill="#262626">6 of your last 6 were 2 to 7 days</text>
+<path d="M70 320a24 24 0 0 1 0 0" fill="none" stroke="#ffffff" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="572" font-size="19px" font-weight="700" fill="#262626">Flow</text>
+<rect x="20" y="590" width="353" height="260" rx="20" fill="#ffffff" stroke="#6b6b6b" stroke-width="1.25"/>
+<rect x="36" y="608" width="321" height="48" rx="24" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.25"/>
+<rect x="40" y="612" width="154.5" height="40" rx="20" fill="#262626" stroke="#262626" stroke-width="1.25"/>
+<text x="116.25" y="637" font-size="14px" font-weight="700" text-anchor="middle" fill="#ffffff">Period flow</text>
+<text x="276.75" y="637" font-size="14px" text-anchor="middle" fill="#262626">Mood flow</text>
+<text x="40" y="701" font-size="12.5px" fill="#262626">25 Nov</text>
+<path d="M122 687C125 693 129 698 129 702A7 7 0 0 1 115 702C115 698 119 693 122 687Z" fill="#a3a3a3" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M174 684.8C177.6 692.0 182.4 698 182.4 702.8A8.4 8.4 0 0 1 165.6 702.8C165.6 698 170.4 692.0 174 684.8Z" fill="#6b6b6b" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M226 687C229 693 233 698 233 702A7 7 0 0 1 219 702C219 698 223 693 226 687Z" fill="#a3a3a3" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M278 687C281 693 285 698 285 702A7 7 0 0 1 271 702C271 698 275 693 278 687Z" fill="#a3a3a3" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 689.75C332.25 694.25 335.25 698 335.25 701.0A5.25 5.25 0 0 1 324.75 701.0C324.75 698 327.75 694.25 330 689.75Z" fill="#d4d4d4" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="741" font-size="12.5px" fill="#262626">27 Oct</text>
+<path d="M122 727C125 733 129 738 129 742A7 7 0 0 1 115 742C115 738 119 733 122 727Z" fill="#a3a3a3" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M174 724.8C177.6 732.0 182.4 738 182.4 742.8A8.4 8.4 0 0 1 165.6 742.8C165.6 738 170.4 732.0 174 724.8Z" fill="#6b6b6b" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M226 727C229 733 233 738 233 742A7 7 0 0 1 219 742C219 738 223 733 226 727Z" fill="#a3a3a3" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M278 727C281 733 285 738 285 742A7 7 0 0 1 271 742C271 738 275 733 278 727Z" fill="#a3a3a3" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 729.75C332.25 734.25 335.25 738 335.25 741.0A5.25 5.25 0 0 1 324.75 741.0C324.75 738 327.75 734.25 330 729.75Z" fill="#d4d4d4" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="781" font-size="12.5px" fill="#262626">28 Sep</text>
+<path d="M122 767C125 773 129 778 129 782A7 7 0 0 1 115 782C115 778 119 773 122 767Z" fill="#a3a3a3" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M174 764.8C177.6 772.0 182.4 778 182.4 782.8A8.4 8.4 0 0 1 165.6 782.8C165.6 778 170.4 772.0 174 764.8Z" fill="#6b6b6b" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M226 767C229 773 233 778 233 782A7 7 0 0 1 219 782C219 778 223 773 226 767Z" fill="#a3a3a3" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M278 767C281 773 285 778 285 782A7 7 0 0 1 271 782C271 778 275 773 278 767Z" fill="#a3a3a3" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 769.75C332.25 774.25 335.25 778 335.25 781.0A5.25 5.25 0 0 1 324.75 781.0C324.75 778 327.75 774.25 330 769.75Z" fill="#d4d4d4" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="790" width="393" height="62" rx="0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.25"/>
+<path d="M0 790H393" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="29.0" y="801" width="20" height="20" rx="5" fill="#ffffff" stroke="#262626" stroke-width="1.25"/>
+<text x="39.0" y="839" font-size="12px" text-anchor="middle" fill="#262626">Calendar</text>
+<rect x="107.6" y="801" width="20" height="20" rx="5" fill="#ffffff" stroke="#262626" stroke-width="1.25"/>
+<text x="117.6" y="839" font-size="12px" text-anchor="middle" fill="#262626">Journal</text>
+<rect x="186.2" y="801" width="20" height="20" rx="5" fill="#ffffff" stroke="#262626" stroke-width="1.25"/>
+<text x="196.2" y="839" font-size="12px" text-anchor="middle" fill="#262626">Home</text>
+<rect x="264.79999999999995" y="801" width="20" height="20" rx="5" fill="#262626" stroke="#262626" stroke-width="1.25"/>
+<text x="274.79999999999995" y="839" font-size="12px" font-weight="700" text-anchor="middle" fill="#262626">Insights</text>
+<rect x="343.4" y="801" width="20" height="20" rx="5" fill="#ffffff" stroke="#262626" stroke-width="1.25"/>
+<text x="353.4" y="839" font-size="12px" text-anchor="middle" fill="#262626">Chat</text>
+</g>
+<rect x="0.75" y="0.75" width="391.5" height="850.5" fill="none" stroke="#262626" stroke-width="1.5"/>
+</svg>

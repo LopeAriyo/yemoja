@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="393" height="852" viewBox="0 0 393 852" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="title">Day drawer wireframe</title>
+<desc id="desc">A drawer over Home for one day, with four period flows and five things to add to the day.</desc>
+<clipPath id="frame"><rect width="393" height="852"/></clipPath>
+<rect width="393" height="852" fill="#ffffff"/>
+<g clip-path="url(#frame)">
+<rect x="0" y="0" width="393" height="64" rx="0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.25"/>
+<text x="196.5" y="38" font-size="17px" font-weight="700" text-anchor="middle" letter-spacing="2" fill="#262626">HOME</text>
+<circle cx="324" cy="32" r="10" fill="#ffffff" stroke="#6b6b6b" stroke-width="1.25"/>
+<circle cx="324" cy="32" r="3.5" fill="#ffffff" stroke="#6b6b6b" stroke-width="1.25"/>
+<circle cx="364" cy="27" r="5" fill="#ffffff" stroke="#6b6b6b" stroke-width="1.25"/>
+<path d="M354 43a10 9 0 0 1 20 0Z" fill="#ffffff" stroke="#6b6b6b" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="64" width="393" height="28" rx="0" fill="#d4d4d4" stroke="#d4d4d4" stroke-width="1.25"/>
+<text x="196.5" y="82.5" font-size="12px" font-weight="700" text-anchor="middle" fill="#262626">This is a demo and not medical advice.</text>
+<text x="196.5" y="134" font-size="26px" font-weight="700" text-anchor="middle" fill="#262626">Good afternoon,</text>
+<text x="196.5" y="166" font-size="26px" font-weight="700" text-anchor="middle" fill="#262626">Amara</text>
+<text x="196.5" y="196" font-size="17px" font-weight="700" text-anchor="middle" fill="#262626">Friday, 18 December</text>
+<text x="196.5" y="218" font-size="14px" text-anchor="middle" fill="#262626">Luteal Phase</text>
+<rect width="393" height="852" fill="#8a8a8a" fill-opacity="0.72"/>
+<rect x="0" y="296" width="393" height="600" rx="26" fill="#ffffff" stroke="#262626" stroke-width="1.25"/>
+<rect x="173" y="308" width="47" height="6" rx="3" fill="#d4d4d4" stroke="#6b6b6b" stroke-width="1.25"/>
+<text x="20" y="344" font-size="20px" font-weight="700" fill="#262626">Friday, 18 December</text>
+<text x="20" y="367" font-size="14px" fill="#262626">Cycle day 24</text>
+<circle cx="350" cy="345" r="23" fill="#ffffff" stroke="#6b6b6b" stroke-width="1.25"/>
+<path d="M344 339l12 12M356 339l-12 12" fill="none" stroke="#262626" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="408" font-size="16px" font-weight="700" fill="#262626">Period flow</text>
+<rect x="20" y="424" width="80" height="92" rx="18" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.25"/>
+<path d="M60 459.9C63.3 466.5 67.7 472 67.7 476.4A7.700000000000001 7.700000000000001 0 0 1 52.3 476.4C52.3 472 56.7 466.5 60 459.9Z" fill="#d4d4d4" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="536" font-size="12.5px" text-anchor="middle" fill="#262626">Light</text>
+<rect x="111" y="424" width="80" height="92" rx="18" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.25"/>
+<path d="M151 456.6C155.2 465.0 160.8 472 160.8 477.6A9.799999999999999 9.799999999999999 0 0 1 141.2 477.6C141.2 472 146.8 465.0 151 456.6Z" fill="#a3a3a3" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="151" y="536" font-size="12.5px" text-anchor="middle" fill="#262626">Medium</text>
+<rect x="202" y="424" width="80" height="92" rx="18" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.25"/>
+<path d="M242 453.3C247.1 463.5 253.9 472 253.9 478.8A11.9 11.9 0 0 1 230.1 478.8C230.1 472 236.9 463.5 242 453.3Z" fill="#6b6b6b" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242" y="536" font-size="12.5px" text-anchor="middle" fill="#262626">Heavy</text>
+<rect x="293" y="424" width="80" height="92" rx="18" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.25"/>
+<path d="M333 450C339 462 347 472 347 480A14 14 0 0 1 319 480C319 472 327 462 333 450Z" fill="#262626" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="333" y="536" font-size="12.5px" text-anchor="middle" fill="#262626">Super heavy</text>
+<text x="20" y="588" font-size="16px" font-weight="700" fill="#262626">Add to this day</text>
+<circle cx="58" cy="640" r="28" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.25"/>
+<rect x="49" y="631" width="18" height="18" rx="4" fill="#ffffff" stroke="#262626" stroke-width="1.25"/>
+<text x="58" y="685" font-size="12.5px" text-anchor="middle" fill="#262626">Write an</text>
+<text x="58" y="701" font-size="12.5px" text-anchor="middle" fill="#262626">entry</text>
+<circle cx="150" cy="640" r="28" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.25"/>
+<rect x="141" y="631" width="18" height="18" rx="4" fill="#ffffff" stroke="#262626" stroke-width="1.25"/>
+<text x="150" y="685" font-size="12.5px" text-anchor="middle" fill="#262626">Say an</text>
+<text x="150" y="701" font-size="12.5px" text-anchor="middle" fill="#262626">entry</text>
+<circle cx="242" cy="640" r="28" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.25"/>
+<rect x="233" y="631" width="18" height="18" rx="4" fill="#ffffff" stroke="#262626" stroke-width="1.25"/>
+<text x="242" y="685" font-size="12.5px" text-anchor="middle" fill="#262626">Appointment</text>
+<circle cx="334" cy="640" r="28" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.25"/>
+<rect x="325" y="631" width="18" height="18" rx="4" fill="#ffffff" stroke="#262626" stroke-width="1.25"/>
+<text x="334" y="685" font-size="12.5px" text-anchor="middle" fill="#262626">Medication</text>
+<text x="334" y="701" font-size="12.5px" text-anchor="middle" fill="#262626">reminder</text>
+<circle cx="58" cy="752" r="28" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.25"/>
+<rect x="49" y="743" width="18" height="18" rx="4" fill="#ffffff" stroke="#262626" stroke-width="1.25"/>
+<text x="58" y="797" font-size="12.5px" text-anchor="middle" fill="#262626">Medication</text>
+<text x="58" y="813" font-size="12.5px" text-anchor="middle" fill="#262626">change</text>
+</g>
+<rect x="0.75" y="0.75" width="391.5" height="850.5" fill="none" stroke="#262626" stroke-width="1.5"/>
+</svg>

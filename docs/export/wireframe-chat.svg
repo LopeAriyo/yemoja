@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="393" height="852" viewBox="0 0 393 852" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="title">Chat wireframe</title>
+<desc id="desc">A conversation about booking a smear test, with a message to copy and the review before anything is saved.</desc>
+<clipPath id="frame"><rect width="393" height="852"/></clipPath>
+<rect width="393" height="852" fill="#ffffff"/>
+<g clip-path="url(#frame)">
+<rect x="0" y="0" width="393" height="64" rx="0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.25"/>
+<text x="196.5" y="38" font-size="17px" font-weight="700" text-anchor="middle" letter-spacing="2" fill="#262626">CHAT</text>
+<path d="M36 25l-7 7 7 7" fill="none" stroke="#262626" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="64" width="393" height="28" rx="0" fill="#d4d4d4" stroke="#d4d4d4" stroke-width="1.25"/>
+<text x="196.5" y="82.5" font-size="12px" font-weight="700" text-anchor="middle" fill="#262626">This is a demo and not medical advice.</text>
+<rect x="236" y="106" width="137" height="44" rx="18" fill="#262626" stroke="#262626" stroke-width="1.25"/>
+<text x="304" y="133" font-size="15.5px" text-anchor="middle" fill="#ffffff">Any weekday</text>
+<rect x="20" y="164" width="300" height="92" rx="18" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.25"/>
+<text x="36" y="193" font-size="15px" fill="#262626">Here’s a message you can copy</text>
+<text x="36" y="217" font-size="15px" fill="#262626">and send to your surgery. This is</text>
+<text x="36" y="241" font-size="15px" fill="#262626">a demo, so I won’t send anything.</text>
+<rect x="20" y="266" width="300" height="178" rx="18" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.25"/>
+<rect x="34" y="282" width="42" height="42" rx="8" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.25"/>
+<path d="M38 286L72 320M72 286L38 320" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="90" y="300" font-size="15px" font-weight="700" fill="#262626">Message to your surgery</text>
+<text x="90" y="326.0" font-size="13.5px" fill="#262626">Hello, I would like to book</text>
+<text x="90" y="344.5" font-size="13.5px" fill="#262626">my smear test please. This</text>
+<text x="90" y="363.0" font-size="13.5px" fill="#262626">will be my first one. Any</text>
+<text x="90" y="381.5" font-size="13.5px" fill="#262626">weekday works for me.</text>
+<text x="90" y="400.0" font-size="13.5px" fill="#262626">Thank you.</text>
+<text x="90" y="430" font-size="14.5px" font-weight="700" text-decoration="underline" fill="#262626">Copy</text>
+<rect x="20" y="454" width="300" height="92" rx="18" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.25"/>
+<text x="36" y="483" font-size="15px" fill="#262626">And here’s what I’d put on your</text>
+<text x="36" y="507" font-size="15px" fill="#262626">calendar. Change anything you</text>
+<text x="36" y="531" font-size="15px" fill="#262626">like, then save it.</text>
+<text x="20" y="576" font-size="17px" font-weight="700" fill="#262626">Check before I save</text>
+<rect x="20" y="590" width="353" height="174" rx="20" fill="#ffffff" stroke="#262626" stroke-width="1.25"/>
+<text x="38" y="614" font-size="14px" font-weight="700" fill="#262626">Name</text>
+<rect x="36" y="622" width="321" height="40" rx="20" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.25"/>
+<text x="54" y="647" font-size="15px" fill="#262626">Book my first smear test</text>
+<text x="38" y="686" font-size="14px" font-weight="700" fill="#262626">When?</text>
+<rect x="36" y="694" width="321" height="40" rx="20" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.25"/>
+<text x="54" y="719" font-size="15px" fill="#262626">Friday, 25 December</text>
+<rect x="322" y="705" width="18" height="17" rx="3" fill="#ffffff" stroke="#262626" stroke-width="1.25"/>
+<path d="M322 711h18" fill="none" stroke="#262626" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="748" width="393" height="104" rx="0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.25"/>
+<path d="M0 748H393" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="784" width="9" height="17" rx="4.5" fill="#ffffff" stroke="#262626" stroke-width="1.25"/>
+<path d="M30 797a8.5 8.5 0 0 0 17 0M38.5 806v5" fill="none" stroke="#262626" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="72" y="770" width="301" height="56" rx="28" fill="#ffffff" stroke="#6b6b6b" stroke-width="1.25"/>
+<text x="94" y="803" font-size="15.5px" fill="#6b6b6b">Type your message</text>
+<circle cx="345" cy="798" r="21" fill="#d4d4d4" stroke="#6b6b6b" stroke-width="1.25"/>
+<path d="M345 806v-16M338 797l7-7 7 7" fill="none" stroke="#262626" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="0.75" y="0.75" width="391.5" height="850.5" fill="none" stroke="#262626" stroke-width="1.5"/>
+</svg>
